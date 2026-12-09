@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>异世界像素 RPG · Godot 4 研发多维表格（离线版）</title>
+  <title>异世界像素 RPG · Godot AI 研发计划表（离线版）</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -150,15 +150,15 @@
         <div>
           <div class="brand-row">
             <span class="brand-icon">G4</span>
-            <h1>异世界俯视图像素 RPG · 独立开发计划表</h1>
-            <span class="tag-outline">Godot 4.3+ / 640×360 · 高精3方向 · 三武器模组 / 离线单文件版</span>
+            <h1>异世界俯视图像素 RPG · Godot AI 研发计划表</h1>
+            <span class="tag-outline">Godot 4.3+ / godot_ai 全流程协作 · AI 代码与像素美术 · 离线单文件版</span>
           </div>
-          <p class="subtitle">点击优先级或状态胶囊可直接切换；拖动进度条实时联动状态；点击需求名称编辑子任务与 Godot 实施备注，数据自动保存在浏览器本地。</p>
+          <p class="subtitle">面向 AI 辅助开发的精简节奏：点击优先级或状态胶囊直接切换；拖动进度条实时联动状态；点击需求名称查看 AI 分工、验收清单与实施提示。</p>
         </div>
         <div class="tabs">
           <button data-view="table" class="view-tab active">多维表格</button>
           <button data-view="kanban" class="view-tab">状态看板</button>
-          <button data-view="guide" class="view-tab">MVP/资源与避坑手册</button>
+          <button data-view="guide" class="view-tab">AI 协作手册与避坑指南</button>
         </div>
       </div>
 
@@ -210,7 +210,7 @@
                 <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
               </label>
               <div style="border-top:1px solid #eef0f3;margin:4px 0;"></div>
-              <button id="reset-data-btn" class="dropdown-item btn-danger">重置为最新计划 (32条 · 方案C三武器模组)</button>
+              <button id="reset-data-btn" class="dropdown-item btn-danger">重置为最新 AI 研发计划 (30条 · 约328h)</button>
             </div>
           </div>
         </div>
@@ -238,10 +238,10 @@
         <div>
           <label class="field-label">优先级</label>
           <select id="edit-priority" class="select" style="width:100%;">
-            <option value="P0">P0 · 核心闭环</option>
-            <option value="P1">P1 · 内容量产</option>
-            <option value="P2">P2 · 手感调优</option>
-            <option value="P3">P3 · 测试发布</option>
+            <option value="P0">P0 · 先做能玩的试玩版</option>
+            <option value="P1">P1 · 扩充内容与换装地图</option>
+            <option value="P2">P2 · 打击感与体验优化</option>
+            <option value="P3">P3 · 试玩排雷与正式发售</option>
           </select>
         </div>
         <div>
@@ -265,28 +265,28 @@
         <div>
           <label class="field-label">开发阶段</label>
           <select id="edit-phase" class="select" style="width:100%;">
-            <option value="阶段0：立项与灰盒原型">阶段0：立项与灰盒原型</option>
-            <option value="阶段1：MVP 核心闭环">阶段1：MVP 核心闭环</option>
-            <option value="阶段2：管线定型与量产">阶段2：管线定型与量产</option>
-            <option value="阶段3：手感与平衡打磨">阶段3：手感与平衡打磨</option>
-            <option value="阶段4：测试与正式发布">阶段4：测试与正式发布</option>
+            <option value="阶段0：AI 环境与游戏定调">阶段0：AI 环境与游戏定调</option>
+            <option value="阶段1：最小可玩版（MVP）">阶段1：最小可玩版（MVP）</option>
+            <option value="阶段2：美术量产与玩法扩充">阶段2：美术量产与玩法扩充</option>
+            <option value="阶段3：手感优化与体验打磨">阶段3：手感优化与体验打磨</option>
+            <option value="阶段4：试玩测试与正式发售">阶段4：试玩测试与正式发售</option>
           </select>
         </div>
         <div>
           <label class="field-label">负责职能</label>
           <select id="edit-role" class="select" style="width:100%;">
-            <option value="程序架构">程序架构</option>
-            <option value="像素美术">像素美术</option>
-            <option value="经营系统">经营系统</option>
-            <option value="策划剧情">策划剧情</option>
-            <option value="音频音效">音频音效</option>
-            <option value="测试发布">测试发布</option>
+            <option value="代码与功能">代码与功能</option>
+            <option value="AI 美术动画">AI 美术动画</option>
+            <option value="模拟经营">模拟经营</option>
+            <option value="玩法与剧情">玩法与剧情</option>
+            <option value="音乐与音效">音乐与音效</option>
+            <option value="测试与上架">测试与上架</option>
           </select>
         </div>
       </div>
       <div class="form-grid-3">
         <div>
-          <label class="field-label">指派人</label>
+          <label class="field-label">AI / 人工分工</label>
           <input id="edit-owner" class="input" style="width:100%;" type="text" />
         </div>
         <div>
@@ -303,7 +303,7 @@
         <span>纳入 <strong>MVP（最小可行性产品）</strong> 必做范围</span>
       </label>
       <div>
-        <label class="field-label">Godot 4 实施要点 / 避坑备注</label>
+        <label class="field-label">AI 协作提示 / 实施要点</label>
         <textarea id="edit-notes" class="textarea" rows="3"></textarea>
       </div>
       <div style="border-top:1px solid #eef0f3;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
@@ -391,15 +391,15 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'godot_pixel_rpg_tracker_v1';
+      const STORAGE_KEY = 'godot_pixel_rpg_tracker_v2_ai';
       const SYNC_CFG_KEY = 'godot_pixel_rpg_gist_cfg_v1';
       const GIST_FILENAME = 'godot_rpg_tracker_data.json';
 
       const PRIORITY_META = {
-        P0: { label: 'P0', desc: '核心闭环 / MVP 必做', bg: '#df7a81', text: '#ffffff' },
-        P1: { label: 'P1', desc: '管线定型与内容量产', bg: '#d2ae5a', text: '#ffffff' },
-        P2: { label: 'P2', desc: '手感打磨与系统平衡', bg: '#5a96e3', text: '#ffffff' },
-        P3: { label: 'P3', desc: '测试、新品节与发售', bg: '#8b7cc8', text: '#ffffff' }
+        P0: { label: 'P0', desc: '核心必做（先做出能玩的试玩版）', bg: '#df7a81', text: '#ffffff' },
+        P1: { label: 'P1', desc: '内容扩充（换装、大地图与完整剧情）', bg: '#d2ae5a', text: '#ffffff' },
+        P2: { label: 'P2', desc: '体验升级（打击感、光影与数值平衡）', bg: '#5a96e3', text: '#ffffff' },
+        P3: { label: 'P3', desc: '上线冲刺（公开试玩、查错与发售）', bg: '#8b7cc8', text: '#ffffff' }
       };
 
       const STATUS_META = {
@@ -410,58 +410,53 @@
       };
 
       const ROLE_META = {
-        '程序架构': { short: '程', color: '#2563eb' },
-        '像素美术': { short: '美', color: '#db2777' },
-        '经营系统': { short: '营', color: '#d97706' },
-        '策划剧情': { short: '策', color: '#7c3aed' },
-        '音频音效': { short: '音', color: '#059669' },
-        '测试发布': { short: '测', color: '#475569' }
+        '代码与功能': { short: '码', color: '#2563eb' },
+        'AI 美术动画': { short: '画', color: '#db2777' },
+        '模拟经营': { short: '营', color: '#d97706' },
+        '玩法与剧情': { short: '策', color: '#7c3aed' },
+        '音乐与音效': { short: '音', color: '#059669' },
+        '测试与上架': { short: '测', color: '#475569' }
       };
 
       const PHASE_ORDER = [
-        '阶段0：立项与灰盒原型',
-        '阶段1：MVP 核心闭环',
-        '阶段2：管线定型与量产',
-        '阶段3：手感与平衡打磨',
-        '阶段4：测试与正式发布'
+        '阶段0：AI 环境与游戏定调',
+        '阶段1：最小可玩版（MVP）',
+        '阶段2：美术量产与玩法扩充',
+        '阶段3：手感优化与体验打磨',
+        '阶段4：试玩测试与正式发售'
       ];
 
       const DEFAULT_TASKS = [
-        { id: 1, title: '核心循环 GDD 与一页纸数值/剧情大纲', priority: 'P0', status: '进行中', progress: 40, role: '策划剧情', owner: '独立开发者', phase: '阶段0：立项与灰盒原型', hours: 16, mvp: true, date: '261209', notes: '锁定 4:4:2 玩法权重（探索战斗40%/经营40%/剧情20%），严控文档不超过3页，避免先写十万字设定。', subtasks: [{ text: '绘制探索→经营→剧情闭环流程图', done: true }, { text: '确定 640×360 基准分辨率、32×32 瓦片与 3 方向高精角色规范', done: true }, { text: '列出 MVP 砍掉功能黑名单（重度纸娃娃/联机等）', done: false }] },
-        { id: 2, title: 'Godot 4 像素完美渲染规范与 Git 工程初始化', priority: 'P0', status: '已完成', progress: 100, role: '程序架构', owner: '独立开发者', phase: '阶段0：立项与灰盒原型', hours: 12, mvp: true, date: '261209', notes: 'Project Settings 开启 Viewport Stretch Mode（640×360，3倍整数缩放适配1080p）、Default Texture Filter 设为 Nearest，配置 .gitignore 忽略 .godot/。', subtasks: [{ text: '创建 Git 仓库与 Godot 4.3+ 目录规范', done: true }, { text: '配置 640×360 整数缩放与像素对齐', done: true }, { text: '引入 Fusion Pixel / 方舟像素中文字体', done: true }] },
-        { id: 3, title: 'Resource 数据驱动架构与全局 EventBus 信号总线', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段0：立项与灰盒原型', hours: 20, mvp: true, date: '261212', notes: '遵循 Call Down, Signal Up 原则；用自定义 Resource（ItemData / RecipeData / BuildingData）代替硬编码字典。', subtasks: [{ text: '编写 EventBus Autoload 全局信号', done: false }, { text: '设计 ItemData / RecipeData 资源基类', done: false }, { text: '搭建全局 GameState 数据单例骨架', done: false }] },
-        { id: 4, title: '角色状态机（FSM）与高精 3 方向基础移动/碰撞', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 28, mvp: true, date: '261216', notes: 'CharacterBody2D + 轻量状态机（Idle/Move/Dash/Attack/Hurt），处理下/上/右 3 方向状态切换与 flip_h 左镜像，碰撞盒比脚底略小防卡墙角。', subtasks: [{ text: '实现 8 方向平滑输入与 3 方向朝向判定', done: false }, { text: '编写通用 StateMachine 与 State 基类', done: false }, { text: '实现闪避冲刺与冷却计时器', done: false }] },
-        { id: 5, title: '战斗核心闭环（挥砍/闪避/受击无敌帧/小怪与Boss）', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 60, mvp: true, date: '261224', notes: '使用 Hitbox / Hurtbox 组件化节点；MVP 先用 1 套基础挥砍跑通，但提前预留 VisualRoot 镜像结构与 WeaponData.AttackMode 枚举接口，方便阶段 2 无缝扩展剑/斧/法杖三模组。', subtasks: [{ text: '制作通用 Hitbox/Hurtbox 与击退逻辑', done: false }, { text: '实现 2 种基础怪物 AI（史莱姆/哥布林）', done: false }, { text: '制作 MVP 关底小 Boss 两阶段逻辑', done: false }] },
-        { id: 6, title: 'TileMapLayer 地图、Y-Sort 遮挡与场景传送门', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 28, mvp: true, date: '261230', notes: '使用 Godot 4.3 新版 TileMapLayer（32×32 瓦片）替代废弃 TileMap；实体层开启 Y-Sort，建筑底座调整 Origin 保证前后遮挡正确。', subtasks: [{ text: '配置 32×32 地形/装饰/碰撞分层 TileMapLayer', done: false }, { text: '接入 Phantom Camera 跟随与房间边界锁屏', done: false }, { text: '完成据点↔野外↔地牢淡入淡出传送', done: false }] },
-        { id: 7, title: '背包、物品堆叠与采集掉落系统', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 32, mvp: true, date: '270105', notes: '分离 InventoryData 数据层与 InventoryUI 表现层；支持快捷栏消耗品使用、宝箱与矿石/草药采集。', subtasks: [{ text: '实现槽位数据模型与堆叠/拆分逻辑', done: false }, { text: '制作野外采集点与宝箱交互组件', done: false }, { text: '实现掉落物磁吸拾取与浮动提示', done: false }] },
-        { id: 8, title: '模拟经营最小闭环（据点建造/配方合成/交易）', priority: 'P0', status: '计划中', progress: 0, role: '经营系统', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 56, mvp: true, date: '270115', notes: 'MVP 聚焦 2~3 个核心设施（如铁匠台/炼金锅/摊位），验证“地牢素材→加工→售卖/自用强化”的爽感闭环。', subtasks: [{ text: '实现据点网格建造与设施放置预览', done: false }, { text: '制作配方合成队列与产出领取逻辑', done: false }, { text: '打通售卖赚金币与购买升级闭环', done: false }] },
-        { id: 9, title: '对话与分支剧情框架（接入 Dialogic 2 / 任务 Flag）', priority: 'P0', status: '计划中', progress: 0, role: '策划剧情', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 40, mvp: true, date: '270122', notes: '使用菱形分支结构控制体量；MVP 包含 2~3 名核心 NPC 及 1 次影响据点设施或剧情走向的关键抉择。', subtasks: [{ text: '安装并配置 Dialogic 2 或 Dialogue Manager', done: false }, { text: '实现 QuestManager 任务接取与物品提交校验', done: false }, { text: '编写 MVP 1 次可感知分支抉择事件', done: false }] },
-        { id: 10, title: '全局存档与读档系统（含据点状态、装备槽与剧情 Flag）', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 44, mvp: true, date: '270130', notes: '关键防坑点：必须在 MVP 阶段完成！所有据点建筑坐标、加工进度、宝箱开启 ID 及已装备武器/防具槽位均从 GameState 重建。', subtasks: [{ text: '设计版本化的 SaveGame Resource 序列化结构', done: false }, { text: '实现多槽位读档并重建据点建造物体与装备', done: false }, { text: '验证跨场景切换后世界状态不丢失', done: false }] },
-        { id: 11, title: 'Aseprite 高精角色 3 方向动画模板与分层复用管线', priority: 'P0', status: '进行中', progress: 25, role: '像素美术', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 96, mvp: true, date: '270206', notes: '高精 48×64~64×64 级 3 方向（下/上/右 + VisualRoot.scale.x=-1 统一左镜像）；主角本体按空手/握持姿态绘制，为阶段 2 扩展剑/斧/法杖三模组与 WeaponAnchor 独立挂点打底；主角待机 12~20 帧、跑步 8~12 帧、攻击 6~10 帧。', subtasks: [{ text: '建立主角下/上/右 3 方向分层模板（帽/头/发/围巾/披风/脚）', done: true }, { text: '安装 Aseprite Wizard 插件按角色分图集同步', done: false }, { text: '制作 2 种小怪与 1 个小 Boss MVP 控帧动画（4~8帧）', done: false }] },
-        { id: 12, title: 'MVP 基础音效、2 首 BGM 接入与 30 分钟盲测', priority: 'P0', status: '计划中', progress: 0, role: '音频音效', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 24, mvp: true, date: '270212', notes: '用 ChipTone/jsfxr 快速生成像素音效，DOVA-SYNDROME 选 2 首免商用 BGM，找 5~10 人盲测核心循环好玩度。', subtasks: [{ text: '生成挥砍/受击/采集/金币/UI 基础 SFX', done: false }, { text: '接入安全区与地牢 2 首 BGM', done: false }, { text: '打包 MVP 版本收集 5 位玩家盲测反馈', done: false }] },
-
-        { id: 13, title: '统一色板（Endesga 32/AAP-64）与视觉标杆图定型', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 32, mvp: false, date: '270220', notes: '在 Aseprite 中绘制一张包含地面、建筑、主角、怪物、UI 框的 Mockup 标杆图，统一明度对比与高精像素密度。', subtasks: [{ text: '选定主调色板并禁用高饱和杂色', done: false }, { text: '完成 1 张全要素实机 Mockup 标杆图', done: false }] },
-        { id: 14, title: '像素美术量产：32×32 多生态区瓦片与据点升级建筑', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 180, mvp: false, date: '270315', notes: '优先量产核心复用度高的 32×32 地形 Autotile（森林遗迹/熔岩矿洞/古堡）与据点 1~3 级外观演变。', subtasks: [{ text: '绘制 3 个异世界生态区 32×32 地形与自动瓦片规则', done: false }, { text: '绘制据点核心经营设施 1~3 级贴图', done: false }, { text: '补齐装备/材料/料理 32×32 道具图标集', done: false }] },
-        { id: 15, title: '像素动画量产：怪物、Boss 与 NPC 3 方向分级控帧', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 220, mvp: false, date: '270405', notes: '高精 3 方向分级控帧：主角+Boss 保持高帧精致度，普通怪物严格控在 4~8 帧（合理换色+换技能变种），NPC 以待机+气泡表情为主。', subtasks: [{ text: '完成 8~10 种怪物 3 方向控帧战斗动画（4~8帧）', done: false }, { text: '完成 3 个区域 Boss 高帧专属技能动画', done: false }, { text: '完成常驻 NPC 待机动画与对话半身像素立绘', done: false }] },
-        { id: 16, title: '探索地图扩充（2~3 个异世界生态区与隐藏地牢）', priority: 'P1', status: '计划中', progress: 0, role: '策划剧情', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 90, mvp: false, date: '270425', notes: '设计捷径解锁、隐藏密室与资源分布梯度，让高级经营图纸必须通过深入探索获取。', subtasks: [{ text: '搭建生态区 1（迷雾森林遗迹）及捷径机关', done: false }, { text: '搭建生态区 2（熔岩矿脉）与生态区 3（沉没古堡）', done: false }] },
-        { id: 17, title: '完整模拟经营科技树、NPC 入驻与好感度系统', priority: 'P1', status: '计划中', progress: 0, role: '经营系统', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 80, mvp: false, date: '270515', notes: '探索营救或招揽 NPC 入驻据点后解锁专属商店/被动加成，避免复杂的独立村民寻路 AI。', subtasks: [{ text: '配置完整经营建筑升级树与配方库', done: false }, { text: '实现 NPC 入驻据点事件与好感度赠礼逻辑', done: false }] },
-        { id: 31, title: '方案C换装架构与三武器模组（剑/斧近战 + 远程施法）', priority: 'P1', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 56, mvp: false, date: '270525', notes: '采用 VisualRoot 统一 scale.x=-1 镜像 + WeaponAnchor(Marker2D) 挂点 + WeaponData(Resource) 数据驱动：支持「剑类轻快挥砍(MELEE_SWORD)」「斧类重劈蓄力(MELEE_AXE)」「远程法杖施法(RANGED_MAGIC)」三套攻击模组，差异化配置 Hitbox、击退、顿帧、MuzzlePoint 弹道与 MP 消耗，并接入存档与 HUD 装备对比。', subtasks: [{ text: '搭建 VisualRoot 统一镜像与 WeaponAnchor/MuzzlePoint/MeleeHitbox 场景树', done: false }, { text: '设计 WeaponData（含剑/斧/法杖三 AttackMode、击退与顿帧参数）与 ArmorData 资源', done: false }, { text: '实现剑快斩、斧重劈（高伤强击退重顿帧）与远程施法弹道发射逻辑', done: false }, { text: '实现属性重算、存档持久化与 HUD 装备穿脱对比弹窗', done: false }] },
-        { id: 32, title: '方案C美术：三模组攻击动画、武器贴图、Shader换色与精选帽子', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 84, mvp: false, date: '270610', notes: '主角只需画 3 套通用 3 方向攻击身姿（剑快斩 6~8 帧、斧重劈 8~10 帧、举杖施法 6~8 帧，复用 Aseprite 分层与 Linked Cels）；武器画 12~18 把静态贴图（剑/斧/法杖）挂 Marker2D；衣服/围巾用 1D Palette Swap Shader（Lossless 色条）零帧数换色；精选 2~3 顶标志性帽子同步层。', subtasks: [{ text: '制作主角 3 方向三套通用攻击动画（剑快斩/斧重劈/法杖施法）与挂点轨道', done: false }, { text: '绘制剑/斧/法杖共 12~18 把独立武器静态贴图与刀光/砸地/魔法弹特效', done: false }, { text: '制作源/目标 1D 调色板色条（Lossless导入）并调通 Palette Swap Shader', done: false }, { text: '制作 2~3 顶标志性可换形帽子 3 方向同步图层', done: false }] },
-        { id: 18, title: '主线章节编写与菱形分支多结局实现', priority: 'P1', status: '计划中', progress: 0, role: '策划剧情', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 96, mvp: false, date: '270605', notes: '局部选择改变任务解法与阵营声望，主干收束防止剧情树指数爆炸，最终分化出 2~3 个鲜明结局。', subtasks: [{ text: '完成主线 1~4 章全部 Dialogic 剧本', done: false }, { text: '实现支线委托系统与 3 个分支结局演出', done: false }] },
-        { id: 19, title: '内置交互 HUD（角色信息/装备栏、任务日志、地图、设置页）', priority: 'P1', status: '进行中', progress: 35, role: '程序架构', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 56, mvp: false, date: '270620', notes: '对标商业 RPG HUD：整合角色属性面板（含武器/防具穿脱槽位与属性对比）、可追踪任务日志、区域小地图/大地图切换及完整音画设置页。', subtasks: [{ text: 'HUD-角色信息与装备穿脱面板', done: true }, { text: 'HUD-任务日志与分支进度追踪', done: false }, { text: 'HUD-区域小地图与据点快速传送', done: false }, { text: 'HUD-设置页面（音量总线/分辨率/全屏）', done: false }] },
-        { id: 20, title: '音频总线、BGM 跨场景淡入淡出与随机音高 SFX', priority: 'P1', status: '计划中', progress: 0, role: '音频音效', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 36, mvp: false, date: '270630', notes: '配置 Master→BGM/SFX/Ambience 三总线；高频脚步/挥砍/采集必须用 AudioStreamRandomizer 设置音高浮动防听觉疲劳。', subtasks: [{ text: '配置 Godot AudioBus 与全局 AudioManager', done: false }, { text: '实现 Tween BGM 跨场景平滑 Crossfade', done: false }, { text: '为高频 SFX 配置 AudioStreamRandomizer', done: false }] },
-        { id: 21, title: '早期宣发：实机切片录制与 Steam 商店页搭建', priority: 'P1', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 24, mvp: false, date: '270710', notes: '不要等到发售前才建商店页！画面定型后立即上线 Steam 页面并发布 Devlog 攒愿望单。', subtasks: [{ text: '剪辑 30 秒核心玩法实机 GIF 与预告短片', done: false }, { text: '准备 Capsule 图与中英文 Steam 商店页文案', done: false }] },
-
-        { id: 22, title: '战斗手感 Juice（顿帧 Hitstop、震屏、闪白 Shader、粒子）', priority: 'P2', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 40, mvp: false, date: '270728', notes: '加入 40~70ms 命中顿帧、伤害跳字、受击白色闪光 CanvasItem Shader、刀光与掉落物弹跳 Tween。', subtasks: [{ text: '编写通用受击闪白 Shader 与草丛摇曳 Shader', done: false }, { text: '接入 Hitstop 顿帧与 PhantomCamera 震动', done: false }, { text: '添加伤害飘字与像素粒子特效', done: false }] },
-        { id: 23, title: '2D 昼夜光影（CanvasModulate + PointLight2D）与环境音', priority: 'P2', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 36, mvp: false, date: '270812', notes: '用昼夜色温曲线调制全局光，火把/魔法阵加 PointLight2D，同步触发夜晚篝火噼啪声与虫鸣环境音。', subtasks: [{ text: '实现昼夜时间流逝与 CanvasModulate 渐变', done: false }, { text: '为营地灯火与地牢光源配置 PointLight2D', done: false }, { text: '按时间/生态区切换 Ambience 环境音轨', done: false }] },
-        { id: 24, title: '经营经济与战斗难度数值平衡调优', priority: 'P2', status: '计划中', progress: 0, role: '经营系统', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 48, mvp: false, date: '270828', notes: '重点排查“经营刷钱过快导致战斗丧失意义”或“材料掉率过低导致卡关”的经济断层。', subtasks: [{ text: '用表格验算各阶段金币产出与消耗曲线', done: false }, { text: '调整 Boss 血量曲线与武器升级性价比', done: false }] },
-        { id: 25, title: '手柄完整适配、键位自定义与新手引导', priority: 'P2', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 32, mvp: false, date: '270910', notes: 'UI 焦点导航支持手柄十字键，所有提示图标根据当前最后一次输入设备动态切换键鼠/手柄图标。', subtasks: [{ text: '完善 UI Focus Neighbors 支持全手柄操作', done: false }, { text: '制作动态按键提示图标与新手引导气泡', done: false }] },
-        { id: 26, title: 'GUT 自动化测试（验证背包、存档与剧情 Flag）', priority: 'P2', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 24, mvp: false, date: '270920', notes: '用 GUT 编写核心逻辑回归测试，防止修一个剧情 Bug 破坏经营或存档兼容性。', subtasks: [{ text: '安装 GUT 插件并编写背包堆叠/合成测试', done: false }, { text: '编写存档序列化往返一致性测试用例', done: false }] },
-
-        { id: 27, title: 'Steam 新品节免费 Demo 打包与反馈收集', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 32, mvp: false, date: '271005', notes: 'Demo 控制在 30~45 分钟精华体验，片尾引导加入愿望单并附带快捷 Bug 反馈入口。', subtasks: [{ text: '裁剪 Demo 专属分支并测试 Windows/Linux 导出', done: false }, { text: '参加新品节直播并收集玩家通关数据', done: false }] },
-        { id: 28, title: '多分辨率、长周期存档兼容与剧情分支死锁测试', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 40, mvp: false, date: '271020', notes: '测试 16:9 / 16:10(Steam Deck) / 21:9 黑边与 UI 锚点，排查任务道具误丢弃导致的死锁。', subtasks: [{ text: '全剧情分支走查与关键道具防丢保护', done: false }, { text: '多分辨率与窗口/全屏切换回归测试', done: false }] },
-        { id: 29, title: 'Steam SDK（云存档/成就）与中文字体/文本终审', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 28, mvp: false, date: '271105', notes: '集成 GodotSteam 配置 Steam Cloud 存档路径与核心成就触发，通读全部剧情文本消除错别字。', subtasks: [{ text: '接入 GodotSteam 成就与云存档验证', done: false }, { text: '全剧本错别字与对话框换行溢出排查', done: false }] },
-        { id: 30, title: '正式发售与首月高频补丁维护', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 24, mvp: false, date: '271120', notes: '做好旧版本存档自动迁移逻辑，发售首周每日响应社区崩溃日志与数值微调。', subtasks: [{ text: '完成正式版 Build 上传与发售宣发', done: false }, { text: '收集玩家反馈发布首周平衡与修复补丁', done: false }] }
+        { id: 1, title: '定下游戏核心玩法和 MVP 范围清单', priority: 'P0', status: '进行中', progress: 40, role: '玩法与剧情', owner: '人工定调 · AI 扩写', phase: '阶段0：AI 环境与游戏定调', hours: 4, mvp: true, date: '261209', notes: '锁定 4:4:2 玩法权重（探索战斗 40% / 模拟经营 40% / 剧情走向 20%）；用 AI 把想法整理成不超过 3 页的简明设计单，并明确试玩版不做什么。', subtasks: [{ text: '确认探索→经营→剧情的核心循环体验', done: true }, { text: '锁死 640×360 分辨率、32×32 地砖与 3 方向角色规格', done: true }, { text: '列出试玩版先不做清单（复杂纸娃娃/大世界/成就等）', done: false }] },
+        { id: 2, title: '建好 Godot 4 工程并接通 godot_ai 协作环境', priority: 'P0', status: '已完成', progress: 100, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段0：AI 环境与游戏定调', hours: 4, mvp: true, date: '261209', notes: '在 Godot 4.3+ 中开启 viewport 缩放（640×360 整数放大）和 Nearest 像素过滤，导入商用免费像素中文字体（Fusion Pixel/方舟像素），测通 godot_ai MCP 读场景/改脚本/跑游戏/看日志。', subtasks: [{ text: '建好 Git 仓库和 Godot 4.3+ 目录规范', done: true }, { text: '配好 640×360 像素清晰缩放与中文字体', done: true }, { text: '验证 godot_ai 能正常创建节点、改脚本和运行预览', done: true }] },
+        { id: 3, title: '搭好底层数据框架（物品、配方、建筑与全局消息）', priority: 'P0', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段0：AI 环境与游戏定调', hours: 6, mvp: true, date: '261211', notes: '让 AI 按“Call Down, Signal Up”原则搭好 EventBus、GameState 单例和自定义 Resource 基类（ItemData / RecipeData / BuildingData），方便后续所有模块由 AI 按统一模板扩写。', subtasks: [{ text: '让 AI 创建全局 EventBus 信号总线与 GameState 骨架', done: false }, { text: '定义物品、合成配方、据点建筑的数据模板（Resource）', done: false }, { text: '通过 godot_ai 自动加载（Autoload）并跑通自检', done: false }] },
+        { id: 4, title: '确定 AI 像素画风并做出主角 3 方向基础动画', priority: 'P0', status: '进行中', progress: 25, role: 'AI 美术动画', owner: 'AI 生成 · 人工校准', phase: '阶段1：最小可玩版（MVP）', hours: 12, mvp: true, date: '261215', notes: '用 AI 生成银发尖顶帽红围巾法师 48×64~64×64 级角色图；仅做下/上/右 3 方向（朝左用 VisualRoot.scale.x=-1 镜像），待机 12~20 帧、跑 8~12 帧、攻 6~10 帧，并用脚本统一去底、对齐脚底与切分精灵图。', subtasks: [{ text: '确定主角下/上/右 3 方向造型与像素基准比例', done: true }, { text: 'AI 生成待机/跑步/挥砍序列帧并校准脚底锚点', done: false }, { text: '通过 godot_ai 装配 Sprite2D + AnimationPlayer 并预览播放', done: false }] },
+        { id: 5, title: '做出主角 8 方向移动、闪避翻滚和碰墙判定', priority: 'P0', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段1：最小可玩版（MVP）', hours: 6, mvp: true, date: '261217', notes: '由 godot_ai 搭建 CharacterBody2D + 轻量状态机（Idle/Move/Dash/Attack/Hurt），处理 8 方向移动与 3 方向朝向镜像，脚底碰撞盒略小防止卡墙角，人工重点试玩手感。', subtasks: [{ text: 'AI 实现 8 方向平滑移动与 VisualRoot.scale.x 镜像翻转', done: false }, { text: 'AI 搭建轻量状态机（待机/移动/闪避/攻击/受击）', done: false }, { text: '实机跑图调试移动速度、翻滚无敌帧与冷却手感', done: false }] },
+        { id: 6, title: '做出基础打怪系统（普通攻击、受击、2 种小怪和 1 个小 Boss）', priority: 'P0', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段1：最小可玩版（MVP）', hours: 12, mvp: true, date: '261221', notes: '由 AI 做出 Hitbox/Hurtbox 通用受击组件和 2 种小怪 + 1 个两阶段小 Boss（怪物动作 4~8 帧）；提前预留 WeaponAnchor 挂点与 WeaponData 接口，为后续三武器模组留好口子。', subtasks: [{ text: 'AI 实现通用 Hitbox/Hurtbox、击退与受击无敌帧', done: false }, { text: 'AI 生成并接入 2 种小怪（史莱姆/哥布林）AI 与动画', done: false }, { text: '完成试玩版关底小 Boss 两阶段战斗与人工手感验收', done: false }] },
+        { id: 7, title: '搭建试玩版地图（据点、野外、小地牢和传送切图）', priority: 'P0', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段1：最小可玩版（MVP）', hours: 8, mvp: true, date: '261224', notes: '用 Godot 4.3+ TileMapLayer（32×32 瓦片）和 Y-Sort 遮挡搭建 1 个安全据点 + 1 个野外过渡区 + 1 个 3~5 房间小地牢；接入 Phantom Camera 跟拍并跑通黑屏淡入淡出切图。', subtasks: [{ text: 'AI 铺设据点/野外/地牢 32×32 TileMapLayer 与碰撞层', done: false }, { text: '配置实体 Y-Sort 前后遮挡与 Phantom Camera 镜头跟随', done: false }, { text: '打通据点↔野外↔地牢传送门与转场效果', done: false }] },
+        { id: 8, title: '做出背包格子、野外采集和战利品拾取', priority: 'P0', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段1：最小可玩版（MVP）', hours: 6, mvp: true, date: '261226', notes: '让 AI 把背包数据（InventoryData）和界面（InventoryUI）拆开写，实现物品堆叠、快捷栏使用、野外矿石/草药采集、开宝箱和掉落物磁吸拾取。', subtasks: [{ text: 'AI 实现背包格子数据模型、堆叠与拆分逻辑', done: false }, { text: '制作野外矿点/草药/宝箱交互与掉落物磁吸拾取', done: false }, { text: '完成试玩版极简背包界面与快捷栏使用', done: false }] },
+        { id: 9, title: '做出据点经营核心玩法（建建筑、合成物品、摆摊卖钱）', priority: 'P0', status: '计划中', progress: 0, role: '模拟经营', owner: 'AI 主导 · 人工验收', phase: '阶段1：最小可玩版（MVP）', hours: 10, mvp: true, date: '261230', notes: '试玩版聚焦 2~3 个核心设施（铁匠台/炼金锅/货摊），由 AI 搭建网格放置预览、配方合成队列和买卖金币循环，验证“下本打材料→回家造东西卖钱变强”的好玩度。', subtasks: [{ text: 'AI 实现据点网格放置预览与建筑生成', done: false }, { text: 'AI 做出配方合成队列与成品领取弹窗', done: false }, { text: '跑通“卖战利品赚钱→买/造装备强化”核心循环', done: false }] },
+        { id: 10, title: '做出 NPC 对话系统、任务追踪和 1 次剧情选择', priority: 'P0', status: '计划中', progress: 0, role: '玩法与剧情', owner: '人工定调 · AI 扩写', phase: '阶段1：最小可玩版（MVP）', hours: 8, mvp: true, date: '270102', notes: '接入 Dialogic 2 或 Dialogue Manager；人工定好 2~3 个核心 NPC 性格与 1 次关键分支（影响据点设施或剧情走向），由 AI 扩写对白并接入 QuestManager 任务追踪。', subtasks: [{ text: '通过 godot_ai 接入对话插件并测试中文显示与换行', done: false }, { text: 'AI 实现任务接取、提交校验与剧情 Flag 记录', done: false }, { text: '完成试玩版 1 次有真实反馈的分支剧情事件', done: false }] },
+        { id: 11, title: '做出完整存档和读档功能（含建筑、背包、装备和剧情）', priority: 'P0', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段1：最小可玩版（MVP）', hours: 8, mvp: true, date: '270105', notes: '防坑重点：必须在试玩版阶段就做好！由 AI 编写版本化 SaveGame 序列化，确保据点建筑坐标、加工进度、宝箱开启状态、装备槽和剧情 Flag 全部可读写恢复。', subtasks: [{ text: 'AI 设计版本化 SaveGame 存档数据结构', done: false }, { text: '实现多槽位存档/读档并按 GameState 重建据点与装备', done: false }, { text: '测试切图、重启游戏后全部世界状态不丢失', done: false }] },
+        { id: 12, title: '配好试玩版基础音效音乐，并找人试玩 30 分钟', priority: 'P0', status: '计划中', progress: 0, role: '音乐与音效', owner: 'AI 生成 · 人工校准', phase: '阶段1：最小可玩版（MVP）', hours: 8, mvp: true, date: '270108', notes: '用 AI 音频工具或 ChipTone/jsfxr 生成挥砍、受击、采集、金币和 UI 音效，配好安全区与地牢 2 首 BGM；导出试玩包找 5~10 人盲测 30 分钟核心闭环。', subtasks: [{ text: '生成并裁剪挥砍/受击/采集/金币/UI 基础音效', done: false }, { text: 'AI 接入安全区与地牢 2 首 BGM 及音量设置', done: false }, { text: '导出试玩版邀请玩家盲测并整理修改清单', done: false }] },
+        { id: 13, title: '做出整张游戏画面样板图，统一全套 AI 出图标准', priority: 'P1', status: '计划中', progress: 0, role: 'AI 美术动画', owner: 'AI 生成 · 人工校准', phase: '阶段2：美术量产与玩法扩充', hours: 8, mvp: false, date: '270111', notes: '在量产素材前，先让 AI 生成并人工精修 1 张包含地面、建筑、主角、怪物与 UI 框的实机样板图（Mockup），锁定 Endesga 32/AAP-64 色板与像素比例，写入 AI 出图提示词模板。', subtasks: [{ text: '锁定统一主色调板（禁用刺眼高饱和杂色）', done: false }, { text: '完成 1 张全要素实机样板图作为 AI 垫图基准', done: false }, { text: '沉淀角色/地砖/道具三套 AI 出图与后处理规则', done: false }] },
+        { id: 14, title: 'AI 批量生成 3 大地图环境地砖、建筑和道具图标', priority: 'P1', status: '计划中', progress: 0, role: 'AI 美术动画', owner: 'AI 生成 · 人工校准', phase: '阶段2：美术量产与玩法扩充', hours: 24, mvp: false, date: '270120', notes: '围绕迷雾森林、熔岩矿脉、沉没古堡三大区域，用 AI 批量生成 32×32 地形、据点 1~3 级升级建筑和 32×32 道具图标，再统一缩放修边并配好 Godot 自动瓦片（Autotile）。', subtasks: [{ text: 'AI 批量生成并校准 3 个生态区 32×32 地形与自动瓦片', done: false }, { text: 'AI 生成据点设施 1~3 级升级外观贴图', done: false }, { text: 'AI 批量出图并统一修边装备/材料/料理 32×32 图标集', done: false }] },
+        { id: 15, title: 'AI 批量生成全部怪物、Boss 动画和 NPC 像素立绘', priority: 'P1', status: '计划中', progress: 0, role: 'AI 美术动画', owner: 'AI 生成 · 人工校准', phase: '阶段2：美术量产与玩法扩充', hours: 26, mvp: false, date: '270130', notes: '采用分级控帧省工时：3 个区域 Boss 用高帧专属技能动画，8~10 种普通怪物严格控在 4~8 帧（配换色/技能变种），常驻 NPC 以待机动画 + 气泡表情 + 对话像素立绘为主。', subtasks: [{ text: 'AI 生成并校准 8~10 种普通怪物 3 方向 4~8 帧动画', done: false }, { text: 'AI 生成 3 个区域 Boss 专属攻击与技能帧动画', done: false }, { text: 'AI 生成常驻 NPC 待机动画与对话框像素立绘', done: false }] },
+        { id: 16, title: '搭建三大冒险区域地图和隐藏密室探索内容', priority: 'P1', status: '计划中', progress: 0, role: '玩法与剧情', owner: '人工定调 · AI 扩写', phase: '阶段2：美术量产与玩法扩充', hours: 16, mvp: false, date: '270205', notes: '人工设计探索路线、捷径机关和资源梯度（高级经营图纸必须靠深入地牢获取），由 godot_ai 批量铺场景、配置刷怪点、宝箱和机关联动。', subtasks: [{ text: '搭建生态区 1（迷雾森林遗迹）与捷径回城机关', done: false }, { text: '搭建生态区 2（熔岩矿脉）与生态区 3（沉没古堡）', done: false }, { text: '布置隐藏密室、稀缺资源点与图纸掉落分布', done: false }] },
+        { id: 17, title: '扩充完整经营玩法：建筑升级树、NPC 入驻和好感度', priority: 'P1', status: '计划中', progress: 0, role: '模拟经营', owner: 'AI 主导 · 人工验收', phase: '阶段2：美术量产与玩法扩充', hours: 14, mvp: false, date: '270210', notes: '把据点从基础摊位扩充为完整的建筑升级树与配方库；做 NPC 营救/招揽入驻据点后的专属功能与好感度赠礼加成，不做繁琐的村民日常巡逻 AI。', subtasks: [{ text: 'AI 录入完整经营建筑 1~3 级升级树与配方数据库', done: false }, { text: '实现野外营救/招揽 NPC 入驻据点事件', done: false }, { text: '实现 NPC 好感度赠礼与专属商店/被动加成', done: false }] },
+        { id: 18, title: '做出轻量化换装和“剑 / 斧 / 法杖”三套武器战斗系统', priority: 'P1', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段2：美术量产与玩法扩充', hours: 12, mvp: false, date: '270215', notes: '采用方案 C 架构：VisualRoot.scale.x=-1 统一镜像 + WeaponAnchor(Marker2D) 挂点 + WeaponData 资源驱动「剑轻快砍/斧重劈/法杖远程弹道」三模组，接入属性重算、存档与穿脱对比弹窗。', subtasks: [{ text: 'godot_ai 搭建 VisualRoot + WeaponAnchor + MuzzlePoint/MeleeHitbox 结构', done: false }, { text: 'AI 实现 WeaponData（剑/斧/法杖三模组参数）与 ArmorData 资源', done: false }, { text: '完成三武器战斗手感、装备属性重算与存档持久化', done: false }] },
+        { id: 19, title: 'AI 生成三套武器攻击动作、武器贴图和一键换色外观', priority: 'P1', status: '计划中', progress: 0, role: 'AI 美术动画', owner: 'AI 生成 · 人工校准', phase: '阶段2：美术量产与玩法扩充', hours: 14, mvp: false, date: '270220', notes: '主角只做 3 套通用攻击身姿（剑快斩 6~8 帧、斧重劈 8~10 帧、举杖施法 6~8 帧），AI 生成 12~18 把独立武器静态贴图挂 Marker2D；法袍/围巾用 1D 调色板 Shader（Lossless 色条）一键换色，配 2~3 顶精选帽子。', subtasks: [{ text: 'AI 生成主角 3 方向三套通用攻击身姿并配好挂点轨道', done: false }, { text: 'AI 生成 12~18 把剑/斧/法杖静态贴图与刀光/魔法弹特效', done: false }, { text: '调通 1D Palette Swap 换色 Shader（Lossless 色条）与 2~3 顶帽子', done: false }] },
+        { id: 20, title: '完成全主线剧情、支线委托和 2~3 个不同结局', priority: 'P1', status: '计划中', progress: 0, role: '玩法与剧情', owner: '人工定调 · AI 扩写', phase: '阶段2：美术量产与玩法扩充', hours: 14, mvp: false, date: '270226', notes: '采用“局部发散、主干收束”的菱形结构防剧情爆炸：人工写清每章大纲与关键抉择，由 AI 扩写主线 1~4 章与支线委托对白，用隐藏声望变量收束 2~3 个鲜明结局。', subtasks: [{ text: '人工定主线 1~4 章大纲，AI 扩写全部 Dialogic 剧本', done: false }, { text: 'AI 制作支线委托看板与据点风貌联动变化', done: false }, { text: '完成 2~3 个分支结局演出并检查逻辑闭环', done: false }] },
+        { id: 21, title: '完善游戏内全套常用界面（属性装备、任务、地图、设置）', priority: 'P1', status: '进行中', progress: 35, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段2：美术量产与玩法扩充', hours: 10, mvp: false, date: '270302', notes: '让 AI 对标成熟像素 RPG 做好内置 HUD：角色信息与装备穿脱对比弹窗、可追踪任务日志、区域小地图/大地图快速传送、音量总线与分辨率/全屏设置页，保持统一像素字体与边框风格。', subtasks: [{ text: 'HUD-角色属性与装备穿脱对比面板', done: true }, { text: 'HUD-可追踪任务日志与区域小地图/据点传送', done: false }, { text: 'HUD-设置页面（BGM/SFX 音量、整数缩放、全屏切换）', done: false }] },
+        { id: 22, title: '升级音乐音效体验，并提前上线 Steam 商店页攒愿望单', priority: 'P1', status: '计划中', progress: 0, role: '音乐与音效', owner: 'AI 生成 · 人工校准', phase: '阶段2：美术量产与玩法扩充', hours: 8, mvp: false, date: '270306', notes: 'AI 配齐 Master→BGM/SFX/Ambience 三总线、Tween 跨场景平滑切歌和高频音效随机音高（0.9~1.1 防疲劳）；画面定型后立即录 30 秒实机切片，用 AI 辅助写中英文 Steam 商店页文案上线攒愿望单。', subtasks: [{ text: 'AI 配置三总线、BGM 平滑淡入淡出与 AudioStreamRandomizer', done: false }, { text: '剪辑 30 秒实机 GIF/预告片与商店 Capsule 封面图', done: false }, { text: '准备中英文介绍并提前上线 Steam 商店页', done: false }] },
+        { id: 23, title: '强化战斗打击感（顿帧、震屏、受击闪白和特效）', priority: 'P2', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段3：手感优化与体验打磨', hours: 10, mvp: false, date: '270310', notes: '由 AI 编写通用受击闪白 Shader、草丛晃动 Shader、40~85ms 命中顿帧（Hitstop）、PhantomCamera 震屏、伤害跳字和掉落物弹跳动画，人工逐项调参数打磨爽感。', subtasks: [{ text: 'AI 编写受击闪白 Shader 与草丛摇曳 Shader', done: false }, { text: '接入剑/斧差异化顿帧 Hitstop 与镜头震动', done: false }, { text: '加上伤害飘字、刀光残影与击杀粒子特效', done: false }] },
+        { id: 24, title: '加上白天黑夜光影变化和环境氛围音效', priority: 'P2', status: '计划中', progress: 0, role: 'AI 美术动画', owner: 'AI 主导 · 人工验收', phase: '阶段3：手感优化与体验打磨', hours: 8, mvp: false, date: '270314', notes: '用 AI 配置 CanvasModulate 昼夜色温渐变与营地火把/魔法阵 PointLight2D 光源，并在夜晚自动切换篝火噼啪与虫鸣等 Ambience 环境音。', subtasks: [{ text: 'AI 实现昼夜时间流逝与 CanvasModulate 色温渐变', done: false }, { text: '为据点灯火与地牢机关配置 PointLight2D 光照', done: false }, { text: '联动昼夜与生态区自动切换环境氛围音效', done: false }] },
+        { id: 25, title: '调整赚钱速度、掉率和打怪难度曲线', priority: 'P2', status: '计划中', progress: 0, role: '模拟经营', owner: '人工把关 · AI 辅助', phase: '阶段3：手感优化与体验打磨', hours: 14, mvp: false, date: '270320', notes: '让 AI 写脚本批量模拟各阶段金币产出、合成消耗和武器性价比，人工试玩重点排查“经营刷钱过快让战斗没意义”或“材料掉率太低导致卡关”的问题。', subtasks: [{ text: 'AI 生成数值验算表模拟各阶段金币产出与消耗', done: false }, { text: '人工试玩调整三把武器 DPS、法力消耗与 Boss 血量', done: false }, { text: '修正掉率断层，保证探索与经营节奏互相带动', done: false }] },
+        { id: 26, title: '适配游戏手柄操作、自定义改键和新手引导', priority: 'P2', status: '计划中', progress: 0, role: '代码与功能', owner: 'AI 主导 · 人工验收', phase: '阶段3：手感优化与体验打磨', hours: 10, mvp: false, date: '270324', notes: '由 AI 补齐全部 UI 界面的手柄十字键焦点导航（Focus Neighbors）、按键自定义设置和“根据最后一次输入自动切换键鼠/手柄提示图标”，再加轻量新手气泡引导。', subtasks: [{ text: 'AI 完善所有菜单/背包/商店的手柄焦点导航', done: false }, { text: '实现键位自定义改键与键鼠/手柄图标自动切换', done: false }, { text: '制作开局不啰嗦的可视化新手引导气泡', done: false }] },
+        { id: 27, title: '让 AI 写自动回归测试，防止改新功能把旧功能改坏', priority: 'P2', status: '计划中', progress: 0, role: '测试与上架', owner: 'AI 主导 · 人工验收', phase: '阶段3：手感优化与体验打磨', hours: 6, mvp: false, date: '270327', notes: '接入 GUT（Godot Unit Test），让 AI 针对背包堆叠合成、装备属性重算、存档读档一致性、剧情 Flag 触发写出自动化测试用例，每次大改后一键跑通。', subtasks: [{ text: '安装 GUT 测试插件并由 godot_ai 跑通环境', done: false }, { text: 'AI 编写背包/合成/装备重算自动化单元测试', done: false }, { text: 'AI 编写存档往返一致性与剧情分支校验测试', done: false }] },
+        { id: 28, title: '打包 Steam 新品节免费试玩版并收集玩家反馈', priority: 'P3', status: '计划中', progress: 0, role: '测试与上架', owner: '人工把关 · AI 辅助', phase: '阶段4：试玩测试与正式发售', hours: 10, mvp: false, date: '270401', notes: '裁剪出一个 30~45 分钟的精华 Demo 分支，片尾加上愿望单引导和快捷 Bug 反馈入口；参加 Steam 新品节或社区试玩，收集玩家反馈让 AI 快速迭代修复。', subtasks: [{ text: '裁剪 30~45 分钟 Demo 专属分支并测试双端导出', done: false }, { text: '在 Demo 结尾加入愿望单引导与反馈收集入口', done: false }, { text: '收集玩家试玩反馈并由 AI 集中修复高频痛点', done: false }] },
+        { id: 29, title: '全流程通关排雷（防卡关、防黑边、测长存档兼容）', priority: 'P3', status: '计划中', progress: 0, role: '测试与上架', owner: '人工把关 · AI 辅助', phase: '阶段4：试玩测试与正式发售', hours: 14, mvp: false, date: '270407', notes: '人工配合 AI 脚本检查 16:9 / 16:10（Steam Deck）/ 21:9 屏幕适配和 UI 锚点，排查任务道具误丢/顺序错乱引起的剧情死锁，并验证旧存档平滑升级。', subtasks: [{ text: '全主支线分支走查与关键道具防丢弃保护', done: false }, { text: '测试 16:9 / Steam Deck / 21:9 分辨率与全屏切换', done: false }, { text: '验证旧版本存档自动迁移与长周期游玩稳定性', done: false }] },
+        { id: 30, title: '接好 Steam 云存档成就，通读文本并正式发售维护', priority: 'P3', status: '计划中', progress: 0, role: '测试与上架', owner: '人工把关 · AI 辅助', phase: '阶段4：试玩测试与正式发售', hours: 18, mvp: false, date: '270415', notes: '集成 GodotSteam 配置 Steam Cloud 云存档与核心成就；用 AI 扫描并人工通读全部剧本去除错别字、换行溢出和“AI 翻译腔”，完成正式发售及首月高频补丁。', subtasks: [{ text: '接入 GodotSteam 成就触发与 Steam Cloud 云存档', done: false }, { text: '通读全部剧本消除错别字、AI 腔与对话框溢出', done: false }, { text: '上传正式版上线发售并跟进首周补丁修复', done: false }] }
       ];
 
       let state = {
@@ -648,7 +643,7 @@
 
       function buildCloudPayload() {
         return JSON.stringify({
-          version: 1,
+          version: 2,
           updatedAt: state.updatedAt || Date.now(),
           groupBy: state.groupBy,
           collapsedGroups: state.collapsedGroups,
@@ -777,6 +772,14 @@
           if (!cloudTasks) throw new Error('云端 JSON 数据格式不正确');
 
           const cloudUpdatedAt = Number(parsed && parsed.updatedAt) || 0;
+          const cloudVersion = Number(parsed && parsed.version) || 1;
+          if (onlyIfNewer && !state.updatedAt && cloudVersion < 2) {
+            syncRuntime.status = 'ready';
+            updateSyncIndicator();
+            renderSyncModalState();
+            showToast('检测到云端为旧版计划，请在云同步中点击上传以更新为新版');
+            return;
+          }
           if (onlyIfNewer && state.updatedAt && cloudUpdatedAt && cloudUpdatedAt <= state.updatedAt) {
             syncCfg.lastSyncAt = Date.now();
             if (state.updatedAt > cloudUpdatedAt) syncRuntime.dirty = true;
@@ -883,7 +886,7 @@
           { label: '需求总数 / 已完成', val: `${total} 条 / ${doneCount} 完成`, sub: `进行中 ${state.tasks.filter(t => t.status === '进行中').length} 条`, pct: total ? Math.round(doneCount / total * 100) : 0 },
           { label: '总体加权进度', val: `${overallPct}%`, sub: '按预估工时加权计算', pct: overallPct },
           { label: 'MVP 闭环进度', val: `${mvpPct}%`, sub: `${mvpTasks.length} 条核心项 · 约 ${mvpHours}h`, pct: mvpPct },
-          { label: '预估总工时参考', val: `${Math.round(doneHours)} / ${totalHours} h`, sub: `全职约 ${Math.ceil(totalHours / 160)} 月 · 兼职约 ${Math.ceil(totalHours / 60)} 月`, pct: overallPct }
+          { label: '预估总工时参考', val: `${Math.round(doneHours)} / ${totalHours} h`, sub: `AI 提速 · 全职约 ${(totalHours / 160).toFixed(1)} 月 · 兼职约 ${(totalHours / 60).toFixed(1)} 月`, pct: overallPct }
         ];
 
         document.getElementById('kpi-bar').innerHTML = kpis.map(k => `
@@ -922,8 +925,9 @@
       }
 
       function renderRoleCapsule(task) {
-        const m = ROLE_META[task.role] || { short: '开', color: '#64748b' };
-        return `<span class="role-pill"><span class="role-avatar" style="background:${m.color}">${escapeHtml(m.short)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(task.role)}</span></span>`;
+        const m = ROLE_META[task.role] || { short: 'AI', color: '#64748b' };
+        const tip = `${task.role}${task.owner ? ' · ' + task.owner : ''}`;
+        return `<span class="role-pill" title="${escapeHtml(tip)}"><span class="role-avatar" style="background:${m.color}">${escapeHtml(m.short)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(task.role)}</span></span>`;
       }
 
       function renderTableView() {
@@ -1071,84 +1075,84 @@
         return `
           <div class="guide-grid">
             <section class="card guide-card">
-              <h2>1. 核心闭环与 MVP 裁剪边界</h2>
+              <h2>1. 核心玩法闭环与 MVP 试玩版边界（约 92h）</h2>
               <div class="sub-box">
-                <div><strong>探索与战斗（40% 获取端）</strong>：野外/地牢打怪、采集稀有素材、解救 NPC、获取图纸。</div>
-                <div><strong>模拟经营（40% 转化端）</strong>：返回据点建造设施、合成药水装备、交易赚钱、吸引 NPC 入驻。</div>
-                <div><strong>剧情走向（20% 驱动端）</strong>：经营发展度与探索进度触发事件，选择反哺据点风貌与区域解锁。</div>
+                <div><strong>探索与打怪（40% 获取端）</strong>：野外和地牢刷怪、采集材料、救 NPC、拿制作图纸。</div>
+                <div><strong>据点模拟经营（40% 转化端）</strong>：回据点建建筑、合成装备药水、摆摊卖钱、招 NPC 入驻。</div>
+                <div><strong>剧情抉择（20% 驱动端）</strong>：经营与探索进度触发事件，选择会反过来改变据点风貌与结局。</div>
               </div>
               <div class="guide-two-col">
                 <div class="sub-box">
-                  <strong style="color:#16a34a;">MVP 必做（30分钟切片）</strong>
+                  <strong style="color:#16a34a;">MVP 试玩版必做（30 分钟可玩）</strong>
                   <ul style="margin:6px 0 0;padding-left:18px;color:#475569;">
-                    <li>1 个安全据点 + 1 野外 + 1 小地牢</li>
-                    <li>1 基础攻击 + 闪避 + 2 小怪 + 1 小 Boss</li>
+                    <li>1 个安全据点 + 1 片野外 + 1 个小地牢</li>
+                    <li>基础攻击 + 闪避翻滚 + 2 种小怪 + 1 个小 Boss</li>
                     <li>2~3 个可建造/升级的据点经营设施</li>
-                    <li>3~5 主线节点 + 1 次有反馈的分支</li>
+                    <li>核心对话任务 + 1 次有真实反馈的剧情选择</li>
                     <li>完整存档/读档 + 基础音效与 2 首 BGM</li>
                   </ul>
                 </div>
                 <div class="sub-box">
-                  <strong style="color:#dc2626;">MVP 坚决砍掉（严禁提前做）</strong>
+                  <strong style="color:#dc2626;">试玩版先不做（阶段 2 再补）</strong>
                   <ul style="margin:6px 0 0;padding-left:18px;color:#475569;">
-                    <li>全套重度纸娃娃换装（后期改用独立武器挂点 + Shader 换色 + 精选帽子）</li>
-                    <li>大世界无缝地图、四季动态天气</li>
-                    <li>十几种武器流派与复杂技能树</li>
-                    <li>复杂村民 AI 作息表与庞大家具库</li>
-                    <li>多周目、成就系统、多语言本地化</li>
+                    <li>轻量化换装和剑/斧/法杖三套武器模组</li>
+                    <li>全套大地图与三大生态区地砖建筑</li>
+                    <li>十几把武器流派与复杂好感度事件</li>
+                    <li>复杂村民日常巡逻作息 AI</li>
+                    <li>Steam 成就、多语言与多周目内容</li>
                   </ul>
                 </div>
               </div>
             </section>
 
             <section class="card guide-card">
-              <h2>2. 高精 3 方向动画与音频单人管线</h2>
+              <h2>2. godot_ai 协作节奏与 AI 美术动画管线</h2>
               <div class="sub-box">
-                <strong>高精像素 3 方向分级管线（640×360 分辨率 / 32×32 瓦片 / 角色 ~64px）</strong>
+                <strong>godot_ai 高效开发循环（小步快跑 + 实时验收）</strong>
                 <p style="margin:6px 0 0;color:#475569;">
-                  使用 <strong>Aseprite</strong> 画 <strong>下 / 上 / 右 3 个方向</strong>，朝左用 <code>VisualRoot.scale.x = -1</code> 统一镜像。<strong>分级控帧</strong>：主角待机 12~20 帧、跑步 8~12 帧、攻击 6~10 帧（配残影与顿帧）；普通怪物控在 4~8 帧，NPC 以待机+气泡为主。利用 Aseprite 拆层与 <strong>Linked Cels</strong> 复用，按角色分图集导出防超纹理上限。
+                  用 <strong>godot_ai</strong> 直接搭建节点树、写 GDScript、跑游戏和读报错日志。每次只让 AI 做 1 个小功能（比如只做移动或只做背包），跑通并截图/试玩验收后再做下一项，每完成一个小节点立刻 <code>git commit</code>。
                 </p>
               </div>
               <div class="sub-box">
-                <strong>方案 C 换装与三武器模组规范（剑快斩 + 斧重劈 + 远程施法）</strong>
+                <strong>AI 生成像素美术与 3 方向动画校准</strong>
                 <p style="margin:6px 0 0;color:#475569;">
-                  主角只画 3 套通用攻击身姿（<code>MELEE_SWORD</code> 轻快斩、<code>MELEE_AXE</code> 重劈高顿帧、<code>RANGED_MAGIC</code> 举杖施法）。武器画静态贴图挂 <code>WeaponAnchor (Marker2D)</code>，法袍/围巾用 <strong>1D Palette Swap Shader</strong>（色条需 <code>Lossless</code> 导入且与眼睛色值错开）零帧数换色，精选 2~3 顶帽子做同步帧层。
+                  基准分辨率 <code>640×360</code>，地砖 <code>32×32</code>，角色约 <code>48×64~64×64</code>。AI 生成像素图后必须统一<strong>抠透明底 + 缩放到严格像素网格 + 对齐脚底锚点</strong>。只做<strong>下 / 上 / 右 3 个方向</strong>，朝左统一用 <code>VisualRoot.scale.x = -1</code> 镜像，普通怪控在 4~8 帧避免 AI 帧间闪烁。
                 </p>
               </div>
               <div class="sub-box">
-                <strong>音频工程规范：总线分离 + 随机防疲劳</strong>
+                <strong>轻量化换装（方案 C）与三武器模组</strong>
                 <p style="margin:6px 0 0;color:#475569;">
-                  音效用 <strong>ChipTone / jsfxr</strong> 生成，配 <strong>Audacity</strong> 剪辑；BGM 前期选 <strong>DOVA-SYNDROME</strong> 或 itch.io 商用包。在 Godot 建 <code>Master → BGM / SFX / Ambience</code> 三总线，用 <code>Tween</code> 淡入淡出切歌；高频脚步/挥砍用 <code>AudioStreamRandomizer</code> 浮动音高（0.9~1.1）。
+                  主角只让 AI 做 3 套通用攻击身姿（<code>MELEE_SWORD</code> 剑快斩、<code>MELEE_AXE</code> 斧重劈、<code>RANGED_MAGIC</code> 举杖施法），武器单独生成静态图挂 <code>WeaponAnchor</code>；衣服/围巾用 <strong>1D Palette Swap Shader</strong>（色条需 <code>Lossless</code> 导入）一键换色，再精选 2~3 顶帽子即可。
                 </p>
               </div>
             </section>
 
             <section class="card guide-card">
-              <h2>3. Godot 4 插件与素材推荐（按优先级）</h2>
+              <h2>3. AI 工具链与 Godot 4 推荐插件（按优先级）</h2>
               <div class="sub-box" style="display:flex;gap:8px;align-items:flex-start;">
                 <span class="pill-btn" style="background:#df7a81;color:#fff;font-weight:600;">P0</span>
-                <div><strong>Dialogic 2 / Dialogue Manager</strong>（剧情分支刚需）、<strong>Aseprite Wizard</strong>（源文件直连同步动画）、<strong>Phantom Camera</strong>（平滑镜头与震屏）、<strong>Fusion Pixel / 方舟像素字体</strong>（中文防糊）。</div>
+                <div><strong>godot_ai MCP</strong>（自动搭场景/改脚本/跑测试）、<strong>AI 像素生图 + Python 网格对齐脚本</strong>、<strong>Dialogic 2 / Dialogue Manager</strong>（对话分支）、<strong>Phantom Camera</strong>（平滑镜头）、<strong>Fusion Pixel / 方舟像素字体</strong>（中文防糊）。</div>
               </div>
               <div class="sub-box" style="display:flex;gap:8px;align-items:flex-start;">
                 <span class="pill-btn" style="background:#d2ae5a;color:#fff;font-weight:600;">P1</span>
-                <div><strong>Sprout Lands / Mystic Woods / Mana Seed</strong>（itch.io 像素原型与商用美术）、<strong>Lospec</strong>（Endesga 32 / AAP-64 调色板）、<strong>Sound Manager</strong>（音频管理）、<strong>Git + Obsidian</strong>。</div>
+                <div><strong>Lospec</strong>（Endesga 32 / AAP-64 统一色板锁风格）、<strong>ChipTone / jsfxr + AI 音频</strong>（快速生成音效与 BGM）、<strong>Git</strong>（AI 改坏代码随时一键回滚）。</div>
               </div>
               <div class="sub-box" style="display:flex;gap:8px;align-items:flex-start;">
                 <span class="pill-btn" style="background:#5a96e3;color:#fff;font-weight:600;">P2</span>
-                <div><strong>GUT (Godot Unit Test)</strong>（背包/存档自动化回归测试）、<strong>Godot State Charts</strong>（复杂 Boss/UI 状态机）、<strong>GodotSteam</strong>（云存档与成就）。</div>
+                <div><strong>GUT (Godot Unit Test)</strong>（让 AI 自动写背包/存档回归测试）、<strong>GodotSteam</strong>（Stage 4 接 Steam 云存档与成就）。</div>
               </div>
             </section>
 
             <section class="card guide-card">
-              <h2>4. 个人独立开发 7 条核心避坑法则</h2>
+              <h2>4. AI 辅助做独立游戏的 7 条防翻车法则</h2>
               <ol style="margin:0;padding-left:18px;color:#475569;display:flex;flex-direction:column;gap:6px;">
-                <li><strong style="color:#1f2329;">严防剧情树爆炸</strong>：采用「局部发散、主干收束」的菱形结构，靠隐藏声望变量收束 2~3 个结局。</li>
-                <li><strong style="color:#1f2329;">严禁手绘全套纸娃娃换装</strong>：高精 3 方向切忌为每件装备重画 20 帧！采用「武器 <code>Marker2D</code> 独立挂点 + 衣服 Palette Swap 换色 Shader + 仅 2~3 顶标志性帽子换形」。</li>
-                <li><strong style="color:#1f2329;">数据与场景分离</strong>：建筑、宝箱、装备槽、Flag 统一存入 <code>GameState</code>，切图/读档时根据数据重建。</li>
-                <li><strong style="color:#1f2329;">别写十万字设定集</strong>：先跑通 30 分钟可玩切片，世界观随地图开发边填肉。</li>
-                <li><strong style="color:#1f2329;">Call Down, Signal Up</strong>：严禁深层 <code>get_parent()</code> 硬引用，跨系统通信走 EventBus。</li>
-                <li><strong style="color:#1f2329;">统一比精致更重要</strong>：保持 <code>32×32</code> 瓦片与高精角色一致的像素密度，别把高清矢量 UI 硬塞进像素画面。</li>
-                <li><strong style="color:#1f2329;">每周可玩构建</strong>：每周末录 15 秒实机进度视频，用正反馈对抗 3~6 个月的倦怠期。</li>
+                <li><strong style="color:#1f2329;">小步推进 + 勤提交 Git</strong>：不要一次让 AI 改十几个脚本，每完成一个小模块就用 godot_ai 跑通并提交 Git。</li>
+                <li><strong style="color:#1f2329;">先出样板图再批量生图</strong>：没做出「地面+建筑+主角+怪物+UI」样板图前，别让 AI 盲目批量出素材，否则画风和比例会乱。</li>
+                <li><strong style="color:#1f2329;">AI 动画看重“对齐”不死磕高帧</strong>：脚底必须对齐、边缘必须去净杂色，普通怪 4~8 帧配顿帧闪白比 20 帧闪烁动画更耐看。</li>
+                <li><strong style="color:#1f2329;">严禁让 AI 硬画全套纸娃娃</strong>：换装必须走「武器挂点 + Shader 换色 + 精选帽子」方案，否则后期图集和动画维护会失控。</li>
+                <li><strong style="color:#1f2329;">数据与逻辑分离</strong>：物品、配方、建筑全用 <code>Resource</code>，状态全存 <code>GameState</code>，AI 扩充内容时才不容易改出 Bug。</li>
+                <li><strong style="color:#1f2329;">人管手感、数值与去“AI 味”</strong>：AI 负责出初稿和实现，战斗手感、经济曲线和剧情台词一定要人工试玩打磨。</li>
+                <li><strong style="color:#1f2329;">每周保留一个能玩的版本</strong>：每周末录 15 秒实机小视频，保持节奏感与成就感。</li>
               </ol>
             </section>
           </div>
@@ -1245,8 +1249,8 @@
         task.progress = Number(document.getElementById('edit-progress').value) || 0;
         task.phase = document.getElementById('edit-phase').value;
         task.role = document.getElementById('edit-role').value;
-        task.owner = document.getElementById('edit-owner').value.trim() || '独立开发者';
-        task.hours = Math.max(1, Number(document.getElementById('edit-hours').value) || 8);
+        task.owner = document.getElementById('edit-owner').value.trim() || 'AI 主导 · 人工验收';
+        task.hours = Math.max(1, Number(document.getElementById('edit-hours').value) || 6);
         task.date = document.getElementById('edit-date').value.trim();
         task.mvp = document.getElementById('edit-mvp').checked;
         task.notes = document.getElementById('edit-notes').value;
@@ -1269,10 +1273,10 @@
           priority: 'P1',
           status: '计划中',
           progress: 0,
-          role: '程序架构',
-          owner: '独立开发者',
-          phase: '阶段1：MVP 核心闭环',
-          hours: 16,
+          role: '代码与功能',
+          owner: 'AI 主导 · 人工验收',
+          phase: '阶段1：最小可玩版（MVP）',
+          hours: 6,
           mvp: false,
           date: `${yy}${mm}${dd}`,
           notes: '',
@@ -1334,9 +1338,9 @@
         const dataMenu = document.getElementById('data-menu');
         document.getElementById('data-menu-btn').addEventListener('click', e => { e.stopPropagation(); dataMenu.classList.toggle('hidden'); });
         document.getElementById('export-csv-btn').addEventListener('click', () => {
-          const header = ['序号', '需求名称', '优先级', '状态', '进度(%)', '负责职能', '指派人', '开发阶段', 'MVP范围', '预估工时(h)', '计划日期', '实施备注'];
+          const header = ['序号', '需求名称', '优先级', '状态', '进度(%)', '负责职能', 'AI/人工分工', '开发阶段', 'MVP范围', '预估工时(h)', '计划日期', '实施备注'];
           const rows = state.tasks.map((t, i) => [
-            i + 1, t.title, t.priority, t.status, t.progress, t.role, t.owner || '独立开发者', t.phase, t.mvp ? '是' : '否', t.hours, t.date, t.notes || ''
+            i + 1, t.title, t.priority, t.status, t.progress, t.role, t.owner || 'AI 主导 · 人工验收', t.phase, t.mvp ? '是' : '否', t.hours, t.date, t.notes || ''
           ].map(csvCell).join(','));
           downloadFile('Godot_Pixel_RPG_计划表.csv', '\uFEFF' + [header.map(csvCell).join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
           dataMenu.classList.add('hidden');
@@ -1378,7 +1382,7 @@
           saveState();
           render();
           dataMenu.classList.add('hidden');
-          showToast('已重置为最新 32 条完整计划（方案C三武器模组）');
+          showToast('已重置为最新 AI 研发计划（30 条 · 约 328h）');
         });
 
         const main = document.getElementById('main-content');
