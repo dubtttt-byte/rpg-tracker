@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>异世界像素 RPG · Godot 4 研发多维表格（离线版）</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f6f8;
+      color: #1f2329;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1440px; margin: 0 auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .header-card { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand-icon { width: 28px; height: 28px; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+    h1 { margin: 0; font-size: 17px; font-weight: 600; color: #1f2329; }
+    .tag-outline { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid #e5e7eb; color: #64748b; }
+    .subtitle { margin: 4px 0 0; font-size: 12px; color: #64748b; }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px; overflow-x: auto; }
+    .view-tab { border: 1px solid transparent; background: transparent; color: #64748b; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .view-tab.active { background: #ffffff; color: #1f2329; border-color: #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-item { background: #f9fafb; border: 1px solid #eef0f3; border-radius: 8px; padding: 10px 12px; }
+    .kpi-top { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; }
+    .kpi-val { font-size: 16px; font-weight: 600; margin-top: 2px; color: #1f2329; }
+    .kpi-sub { font-size: 12px; color: #64748b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #eef0f3; }
+    .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .search-box { position: relative; width: 240px; max-width: 100%; }
+    .input, .select { height: 32px; padding: 0 10px; font-size: 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #ffffff; color: #1f2329; outline: none; }
+    .input:focus, .select:focus, .textarea:focus { border-color: #2563eb; }
+    .search-box .input { width: 100%; padding-right: 26px; }
+    .clear-btn { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); border: none; background: none; color: #64748b; cursor: pointer; font-size: 14px; }
+    .btn { height: 32px; padding: 0 12px; font-size: 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #ffffff; color: #1f2329; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .btn:hover { background: #f9fafb; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: #ffffff; font-weight: 500; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-danger { color: #dc2626; }
+    .check-pill { height: 32px; padding: 0 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #ffffff; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+
+    .table-card { overflow: hidden; }
+    .table-scroll { overflow-x: auto; }
+    .table-inner { min-width: 960px; }
+    .table-head, .table-row {
+      display: grid;
+      grid-template-columns: 44px minmax(240px, 2.4fr) 84px 96px 160px 128px 160px 76px 76px;
+      align-items: center;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    .table-head { background: #f7f8fa; color: #64748b; font-weight: 500; border-bottom: 1px solid #e5e7eb; }
+    .group-block { border-bottom: 1px solid #e5e7eb; }
+    .group-block:last-child { border-bottom: none; }
+    .group-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: #ffffff; border-bottom: 1px solid #f0f2f5; }
+    .group-toggle { border: none; background: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #1f2329; }
+    .group-stats { display: flex; gap: 16px; font-size: 12px; color: #64748b; }
+    .table-row { border-bottom: 1px solid #f2f4f7; transition: background 0.12s ease; }
+    .table-row:hover { background: #f8faff; }
+    .title-cell { display: flex; align-items: center; gap: 8px; padding-right: 12px; min-width: 0; }
+    .title-btn { border: none; background: none; padding: 0; text-align: left; font-size: 12px; font-weight: 500; color: #1f2329; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .title-btn:hover { color: #2563eb; }
+    .mvp-tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: rgba(37,99,235,0.1); color: #2563eb; font-weight: 500; flex-shrink: 0; }
+    .sub-tag { font-size: 12px; color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; flex-shrink: 0; }
+
+    .pill-btn { border: none; border-radius: 5px; padding: 2px 8px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .pill-btn:hover { filter: brightness(0.96); }
+    .role-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 4px; border-radius: 999px; background: #f5f6f8; border: 1px solid #e5e7eb; font-size: 12px; max-width: 100%; }
+    .role-avatar { width: 18px; height: 18px; border-radius: 999px; color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .progress-cell { display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+    .progress-track { position: relative; flex: 1; height: 8px; border-radius: 999px; background: #e5e7eb; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: #2563eb; transition: width 0.12s ease; }
+    input[type="range"].progress-slider { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"].progress-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #2563eb; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); opacity: 0; }
+    .progress-cell:hover input[type="range"].progress-slider::-webkit-slider-thumb { opacity: 1; }
+    .pct-text { width: 36px; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+    .quick-add-row { padding: 6px 12px; }
+    .quick-add-btn { border: none; background: none; padding: 2px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #64748b; }
+    .quick-add-btn:hover { color: #2563eb; }
+    .plus-circle { width: 22px; height: 22px; border-radius: 999px; border: 1px solid #d1d5db; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; }
+    .quick-add-btn:hover .plus-circle { border-color: #2563eb; color: #2563eb; }
+
+    /* 看板 */
+    .kanban-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 1100px) { .kanban-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .kanban-grid { grid-template-columns: 1fr; } }
+    .kanban-col { display: flex; flex-direction: column; }
+    .kanban-col-head { padding: 10px 12px; border-bottom: 1px solid #eef0f3; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b; }
+    .kanban-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .kanban-card { border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .kanban-card:hover { border-color: #2563eb; }
+
+    /* 手册视图 */
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-card { padding: 16px; font-size: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .guide-card h2 { margin: 0; font-size: 14px; }
+    .sub-box { background: #f8fafc; border: 1px solid #eef0f3; border-radius: 8px; padding: 10px 12px; }
+    .guide-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .guide-two-col { grid-template-columns: 1fr; } }
+
+    /* 菜单、浮层、抽屉 */
+    .dropdown-wrap { position: relative; }
+    .dropdown-menu { position: absolute; right: 0; top: 36px; width: 220px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); padding: 4px 0; z-index: 40; }
+    .dropdown-item { display: block; width: 100%; text-align: left; padding: 7px 12px; border: none; background: none; font-size: 12px; color: #1f2329; cursor: pointer; }
+    .dropdown-item:hover { background: #f3f4f6; }
+    .popover { position: fixed; z-index: 60; min-width: 136px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); padding: 4px; }
+    .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.35); z-index: 45; }
+    .drawer { position: fixed; top: 0; right: 0; height: 100%; width: 460px; max-width: 100%; background: #ffffff; border-left: 1px solid #e5e7eb; z-index: 50; display: flex; flex-direction: column; box-shadow: -8px 0 30px rgba(0,0,0,0.12); }
+    .drawer-head { padding: 12px 16px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; justify-content: space-between; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; }
+    .drawer-foot { padding: 12px 16px; border-top: 1px solid #eef0f3; display: flex; justify-content: space-between; align-items: center; }
+    .field-label { display: block; color: #64748b; margin-bottom: 4px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 12px; line-height: 1.5; outline: none; }
+    .subtask-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; background: #f9fafb; border: 1px solid #eef0f3; }
+    .toast { position: fixed; bottom: 18px; right: 18px; z-index: 80; background: #1f2329; color: #ffffff; padding: 8px 14px; border-radius: 8px; font-size: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .sync-group { display: inline-flex; align-items: center; gap: 4px; }
+    .modal-wrap { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.16); display: flex; flex-direction: column; }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; justify-content: space-between; }
+    .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; }
+    .modal-foot { padding: 12px 16px; border-top: 1px solid #eef0f3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .info-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.55; }
+    .error-banner { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5; }
+    .input-row { display: flex; gap: 6px; align-items: center; }
+    .hidden { display: none !important; }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card header-card">
+      <div class="header-top">
+        <div>
+          <div class="brand-row">
+            <span class="brand-icon">G4</span>
+            <h1>异世界俯视图像素 RPG · 独立开发计划表</h1>
+            <span class="tag-outline">Godot 4.3+ / 640×360 · 高精3方向 · 三武器模组 / 离线单文件版</span>
+          </div>
+          <p class="subtitle">点击优先级或状态胶囊可直接切换；拖动进度条实时联动状态；点击需求名称编辑子任务与 Godot 实施备注，数据自动保存在浏览器本地。</p>
+        </div>
+        <div class="tabs">
+          <button data-view="table" class="view-tab active">多维表格</button>
+          <button data-view="kanban" class="view-tab">状态看板</button>
+          <button data-view="guide" class="view-tab">MVP/资源与避坑手册</button>
+        </div>
+      </div>
+
+      <div id="kpi-bar" class="kpi-grid"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <input id="search-input" class="input" type="text" placeholder="搜索需求、阶段、备注..." />
+            <button id="clear-search" class="clear-btn hidden" title="清空">×</button>
+          </div>
+          <button id="new-task-top" class="btn btn-primary">+ 新建需求</button>
+          <div class="sync-group">
+            <button id="sync-modal-btn" class="btn" title="配置 GitHub 私有 Gist 云同步">
+              <span id="sync-status-dot" class="sync-dot" style="background:#94a3b8;"></span>
+              <span id="sync-status-text">云同步未配置</span>
+            </button>
+            <button id="sync-quick-pull-btn" class="btn hidden" style="padding:0 9px;" title="立即从云端拉取最新进度">↻</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <select id="group-by" class="select">
+            <option value="priority">按优先级分组</option>
+            <option value="phase">按开发阶段分组</option>
+            <option value="role">按负责职能分组</option>
+            <option value="status">按状态分组</option>
+          </select>
+          <select id="status-filter" class="select">
+            <option value="all">全部状态</option>
+            <option value="计划中">计划中</option>
+            <option value="进行中">进行中</option>
+            <option value="已完成">已完成</option>
+            <option value="已延后">已延后</option>
+          </select>
+          <label class="check-pill">
+            <input id="mvp-only" type="checkbox" />
+            <span>仅看 MVP</span>
+          </label>
+          <button id="expand-all-btn" class="btn">展开</button>
+          <button id="collapse-all-btn" class="btn">折叠</button>
+          <div class="dropdown-wrap">
+            <button id="data-menu-btn" class="btn">导入/导出 ▾</button>
+            <div id="data-menu" class="dropdown-menu hidden">
+              <button id="export-csv-btn" class="dropdown-item">导出 CSV (飞书/Excel)</button>
+              <button id="export-json-btn" class="dropdown-item">导出 JSON 备份</button>
+              <label class="dropdown-item" style="cursor:pointer;">
+                导入 JSON 恢复
+                <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <div style="border-top:1px solid #eef0f3;margin:4px 0;"></div>
+              <button id="reset-data-btn" class="dropdown-item btn-danger">重置为最新计划 (32条 · 方案C三武器模组)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content"></main>
+  </div>
+
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+  <aside id="task-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="drawer-id-badge" style="color:#64748b;font-family:monospace;font-size:12px;"></span>
+        <strong style="font-size:14px;">需求详情与子任务</strong>
+      </div>
+      <button id="close-drawer" class="btn" style="height:28px;padding:0 8px;">×</button>
+    </div>
+    <div class="drawer-body">
+      <div>
+        <label class="field-label">需求名称</label>
+        <input id="edit-title" class="input" style="width:100%;height:36px;font-size:13px;font-weight:500;" type="text" />
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">优先级</label>
+          <select id="edit-priority" class="select" style="width:100%;">
+            <option value="P0">P0 · 核心闭环</option>
+            <option value="P1">P1 · 内容量产</option>
+            <option value="P2">P2 · 手感调优</option>
+            <option value="P3">P3 · 测试发布</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">状态</label>
+          <select id="edit-status" class="select" style="width:100%;">
+            <option value="计划中">计划中</option>
+            <option value="进行中">进行中</option>
+            <option value="已完成">已完成</option>
+            <option value="已延后">已延后</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="color:#64748b;">完成进度</span>
+          <strong id="edit-progress-val" class="tabular-nums">0%</strong>
+        </div>
+        <input id="edit-progress" type="range" min="0" max="100" step="1" style="width:100%;accent-color:#2563eb;" />
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">开发阶段</label>
+          <select id="edit-phase" class="select" style="width:100%;">
+            <option value="阶段0：立项与灰盒原型">阶段0：立项与灰盒原型</option>
+            <option value="阶段1：MVP 核心闭环">阶段1：MVP 核心闭环</option>
+            <option value="阶段2：管线定型与量产">阶段2：管线定型与量产</option>
+            <option value="阶段3：手感与平衡打磨">阶段3：手感与平衡打磨</option>
+            <option value="阶段4：测试与正式发布">阶段4：测试与正式发布</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">负责职能</label>
+          <select id="edit-role" class="select" style="width:100%;">
+            <option value="程序架构">程序架构</option>
+            <option value="像素美术">像素美术</option>
+            <option value="经营系统">经营系统</option>
+            <option value="策划剧情">策划剧情</option>
+            <option value="音频音效">音频音效</option>
+            <option value="测试发布">测试发布</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div>
+          <label class="field-label">指派人</label>
+          <input id="edit-owner" class="input" style="width:100%;" type="text" />
+        </div>
+        <div>
+          <label class="field-label">预估工时 (h)</label>
+          <input id="edit-hours" class="input tabular-nums" style="width:100%;" type="number" min="1" max="999" />
+        </div>
+        <div>
+          <label class="field-label">计划日期</label>
+          <input id="edit-date" class="input tabular-nums" style="width:100%;" type="text" placeholder="261209" />
+        </div>
+      </div>
+      <label class="check-pill" style="height:auto;padding:8px 10px;background:#f8fafc;">
+        <input id="edit-mvp" type="checkbox" />
+        <span>纳入 <strong>MVP（最小可行性产品）</strong> 必做范围</span>
+      </label>
+      <div>
+        <label class="field-label">Godot 4 实施要点 / 避坑备注</label>
+        <textarea id="edit-notes" class="textarea" rows="3"></textarea>
+      </div>
+      <div style="border-top:1px solid #eef0f3;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>子任务验收清单 (<span id="subtask-count">0/0</span>)</strong>
+          <button id="sync-progress-btn" style="border:none;background:none;color:#2563eb;cursor:pointer;font-size:12px;">按清单计算进度</button>
+        </div>
+        <div id="subtask-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div style="display:flex;gap:8px;">
+          <input id="new-subtask-input" class="input" style="flex:1;" type="text" placeholder="输入子任务按回车或点击添加..." />
+          <button id="add-subtask-btn" class="btn">添加</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <button id="delete-task-btn" class="btn btn-danger">删除需求</button>
+      <button id="save-drawer-btn" class="btn btn-primary">保存并关闭</button>
+    </div>
+  </aside>
+
+  <div id="inline-popover" class="popover hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- GitHub Gist 云同步弹窗 -->
+  <div id="sync-backdrop" class="backdrop hidden"></div>
+  <div id="sync-modal" class="modal-wrap hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <strong style="font-size:14px;">GitHub 私有 Gist 云同步设置</strong>
+          <span class="tag-outline">免费跨设备同步</span>
+        </div>
+        <button id="close-sync-modal" class="btn" style="height:28px;padding:0 8px;">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-banner">
+          <div><strong>隐私安全说明：</strong>Token 与 Gist ID 仅保存在你当前浏览器的本地存储中，<strong>不会写入网页代码</strong>。即使把本 HTML 部署到公开的 GitHub Pages，你的任务数据也保存在<strong>私有 Gist（Secret）</strong>中，外人无法看到。</div>
+          <div style="margin-top:4px;">请务必使用 <strong>Personal access token (classic)</strong>，且仅勾选 <code>gist</code> 权限即可。</div>
+        </div>
+
+        <div id="sync-error-box" class="error-banner hidden"></div>
+
+        <div>
+          <label class="field-label">GitHub Token (Classic，仅需 gist 权限)</label>
+          <div class="input-row">
+            <input id="sync-token-input" class="input" style="flex:1;font-family:monospace;" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+            <button id="toggle-token-btn" class="btn" type="button">显示</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Gist ID（首次使用请留空，点击「↑ 立即上传」将自动创建私有 Gist）</label>
+          <div class="input-row">
+            <input id="sync-gist-input" class="input" style="flex:1;font-family:monospace;" type="text" placeholder="首次使用请留空；第二台设备请粘贴此处 ID" autocomplete="off" />
+            <button id="copy-gist-btn" class="btn" type="button">复制 ID</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label class="check-pill" style="height:auto;padding:8px 10px;background:#f8fafc;">
+            <input id="sync-auto-push" type="checkbox" checked />
+            <span>每次修改后自动同步到云端（2 秒防抖）</span>
+          </label>
+          <label class="check-pill" style="height:auto;padding:8px 10px;background:#f8fafc;">
+            <input id="sync-auto-pull" type="checkbox" checked />
+            <span>每次打开网页时自动检查并拉取云端最新进度</span>
+          </label>
+        </div>
+
+        <div id="sync-last-info" style="color:#64748b;font-size:12px;">尚未同步过云端数据</div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
+          <button id="sync-push-btn" class="btn btn-primary" style="flex:1;justify-content:center;" type="button">↑ 立即上传到云端</button>
+          <button id="sync-pull-btn" class="btn" style="flex:1;justify-content:center;" type="button">↓ 从云端拉取覆盖</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="sync-clear-btn" class="btn btn-danger" type="button">清除本机 Token</button>
+        <div style="display:flex;gap:8px;">
+          <button id="sync-save-btn" class="btn btn-primary" type="button">保存配置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'godot_pixel_rpg_tracker_v1';
+      const SYNC_CFG_KEY = 'godot_pixel_rpg_gist_cfg_v1';
+      const GIST_FILENAME = 'godot_rpg_tracker_data.json';
+
+      const PRIORITY_META = {
+        P0: { label: 'P0', desc: '核心闭环 / MVP 必做', bg: '#df7a81', text: '#ffffff' },
+        P1: { label: 'P1', desc: '管线定型与内容量产', bg: '#d2ae5a', text: '#ffffff' },
+        P2: { label: 'P2', desc: '手感打磨与系统平衡', bg: '#5a96e3', text: '#ffffff' },
+        P3: { label: 'P3', desc: '测试、新品节与发售', bg: '#8b7cc8', text: '#ffffff' }
+      };
+
+      const STATUS_META = {
+        '计划中': { bg: '#e8f7ee', text: '#16a34a', border: '#bbf7d0' },
+        '进行中': { bg: '#fef6db', text: '#b45309', border: '#fde68a' },
+        '已完成': { bg: '#e6f2ff', text: '#2563eb', border: '#bfdbfe' },
+        '已延后': { bg: '#f1f5f9', text: '#64748b', border: '#cbd5e1' }
+      };
+
+      const ROLE_META = {
+        '程序架构': { short: '程', color: '#2563eb' },
+        '像素美术': { short: '美', color: '#db2777' },
+        '经营系统': { short: '营', color: '#d97706' },
+        '策划剧情': { short: '策', color: '#7c3aed' },
+        '音频音效': { short: '音', color: '#059669' },
+        '测试发布': { short: '测', color: '#475569' }
+      };
+
+      const PHASE_ORDER = [
+        '阶段0：立项与灰盒原型',
+        '阶段1：MVP 核心闭环',
+        '阶段2：管线定型与量产',
+        '阶段3：手感与平衡打磨',
+        '阶段4：测试与正式发布'
+      ];
+
+      const DEFAULT_TASKS = [
+        { id: 1, title: '核心循环 GDD 与一页纸数值/剧情大纲', priority: 'P0', status: '进行中', progress: 40, role: '策划剧情', owner: '独立开发者', phase: '阶段0：立项与灰盒原型', hours: 16, mvp: true, date: '261209', notes: '锁定 4:4:2 玩法权重（探索战斗40%/经营40%/剧情20%），严控文档不超过3页，避免先写十万字设定。', subtasks: [{ text: '绘制探索→经营→剧情闭环流程图', done: true }, { text: '确定 640×360 基准分辨率、32×32 瓦片与 3 方向高精角色规范', done: true }, { text: '列出 MVP 砍掉功能黑名单（重度纸娃娃/联机等）', done: false }] },
+        { id: 2, title: 'Godot 4 像素完美渲染规范与 Git 工程初始化', priority: 'P0', status: '已完成', progress: 100, role: '程序架构', owner: '独立开发者', phase: '阶段0：立项与灰盒原型', hours: 12, mvp: true, date: '261209', notes: 'Project Settings 开启 Viewport Stretch Mode（640×360，3倍整数缩放适配1080p）、Default Texture Filter 设为 Nearest，配置 .gitignore 忽略 .godot/。', subtasks: [{ text: '创建 Git 仓库与 Godot 4.3+ 目录规范', done: true }, { text: '配置 640×360 整数缩放与像素对齐', done: true }, { text: '引入 Fusion Pixel / 方舟像素中文字体', done: true }] },
+        { id: 3, title: 'Resource 数据驱动架构与全局 EventBus 信号总线', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段0：立项与灰盒原型', hours: 20, mvp: true, date: '261212', notes: '遵循 Call Down, Signal Up 原则；用自定义 Resource（ItemData / RecipeData / BuildingData）代替硬编码字典。', subtasks: [{ text: '编写 EventBus Autoload 全局信号', done: false }, { text: '设计 ItemData / RecipeData 资源基类', done: false }, { text: '搭建全局 GameState 数据单例骨架', done: false }] },
+        { id: 4, title: '角色状态机（FSM）与高精 3 方向基础移动/碰撞', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 28, mvp: true, date: '261216', notes: 'CharacterBody2D + 轻量状态机（Idle/Move/Dash/Attack/Hurt），处理下/上/右 3 方向状态切换与 flip_h 左镜像，碰撞盒比脚底略小防卡墙角。', subtasks: [{ text: '实现 8 方向平滑输入与 3 方向朝向判定', done: false }, { text: '编写通用 StateMachine 与 State 基类', done: false }, { text: '实现闪避冲刺与冷却计时器', done: false }] },
+        { id: 5, title: '战斗核心闭环（挥砍/闪避/受击无敌帧/小怪与Boss）', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 60, mvp: true, date: '261224', notes: '使用 Hitbox / Hurtbox 组件化节点；MVP 先用 1 套基础挥砍跑通，但提前预留 VisualRoot 镜像结构与 WeaponData.AttackMode 枚举接口，方便阶段 2 无缝扩展剑/斧/法杖三模组。', subtasks: [{ text: '制作通用 Hitbox/Hurtbox 与击退逻辑', done: false }, { text: '实现 2 种基础怪物 AI（史莱姆/哥布林）', done: false }, { text: '制作 MVP 关底小 Boss 两阶段逻辑', done: false }] },
+        { id: 6, title: 'TileMapLayer 地图、Y-Sort 遮挡与场景传送门', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 28, mvp: true, date: '261230', notes: '使用 Godot 4.3 新版 TileMapLayer（32×32 瓦片）替代废弃 TileMap；实体层开启 Y-Sort，建筑底座调整 Origin 保证前后遮挡正确。', subtasks: [{ text: '配置 32×32 地形/装饰/碰撞分层 TileMapLayer', done: false }, { text: '接入 Phantom Camera 跟随与房间边界锁屏', done: false }, { text: '完成据点↔野外↔地牢淡入淡出传送', done: false }] },
+        { id: 7, title: '背包、物品堆叠与采集掉落系统', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 32, mvp: true, date: '270105', notes: '分离 InventoryData 数据层与 InventoryUI 表现层；支持快捷栏消耗品使用、宝箱与矿石/草药采集。', subtasks: [{ text: '实现槽位数据模型与堆叠/拆分逻辑', done: false }, { text: '制作野外采集点与宝箱交互组件', done: false }, { text: '实现掉落物磁吸拾取与浮动提示', done: false }] },
+        { id: 8, title: '模拟经营最小闭环（据点建造/配方合成/交易）', priority: 'P0', status: '计划中', progress: 0, role: '经营系统', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 56, mvp: true, date: '270115', notes: 'MVP 聚焦 2~3 个核心设施（如铁匠台/炼金锅/摊位），验证“地牢素材→加工→售卖/自用强化”的爽感闭环。', subtasks: [{ text: '实现据点网格建造与设施放置预览', done: false }, { text: '制作配方合成队列与产出领取逻辑', done: false }, { text: '打通售卖赚金币与购买升级闭环', done: false }] },
+        { id: 9, title: '对话与分支剧情框架（接入 Dialogic 2 / 任务 Flag）', priority: 'P0', status: '计划中', progress: 0, role: '策划剧情', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 40, mvp: true, date: '270122', notes: '使用菱形分支结构控制体量；MVP 包含 2~3 名核心 NPC 及 1 次影响据点设施或剧情走向的关键抉择。', subtasks: [{ text: '安装并配置 Dialogic 2 或 Dialogue Manager', done: false }, { text: '实现 QuestManager 任务接取与物品提交校验', done: false }, { text: '编写 MVP 1 次可感知分支抉择事件', done: false }] },
+        { id: 10, title: '全局存档与读档系统（含据点状态、装备槽与剧情 Flag）', priority: 'P0', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 44, mvp: true, date: '270130', notes: '关键防坑点：必须在 MVP 阶段完成！所有据点建筑坐标、加工进度、宝箱开启 ID 及已装备武器/防具槽位均从 GameState 重建。', subtasks: [{ text: '设计版本化的 SaveGame Resource 序列化结构', done: false }, { text: '实现多槽位读档并重建据点建造物体与装备', done: false }, { text: '验证跨场景切换后世界状态不丢失', done: false }] },
+        { id: 11, title: 'Aseprite 高精角色 3 方向动画模板与分层复用管线', priority: 'P0', status: '进行中', progress: 25, role: '像素美术', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 96, mvp: true, date: '270206', notes: '高精 48×64~64×64 级 3 方向（下/上/右 + VisualRoot.scale.x=-1 统一左镜像）；主角本体按空手/握持姿态绘制，为阶段 2 扩展剑/斧/法杖三模组与 WeaponAnchor 独立挂点打底；主角待机 12~20 帧、跑步 8~12 帧、攻击 6~10 帧。', subtasks: [{ text: '建立主角下/上/右 3 方向分层模板（帽/头/发/围巾/披风/脚）', done: true }, { text: '安装 Aseprite Wizard 插件按角色分图集同步', done: false }, { text: '制作 2 种小怪与 1 个小 Boss MVP 控帧动画（4~8帧）', done: false }] },
+        { id: 12, title: 'MVP 基础音效、2 首 BGM 接入与 30 分钟盲测', priority: 'P0', status: '计划中', progress: 0, role: '音频音效', owner: '独立开发者', phase: '阶段1：MVP 核心闭环', hours: 24, mvp: true, date: '270212', notes: '用 ChipTone/jsfxr 快速生成像素音效，DOVA-SYNDROME 选 2 首免商用 BGM，找 5~10 人盲测核心循环好玩度。', subtasks: [{ text: '生成挥砍/受击/采集/金币/UI 基础 SFX', done: false }, { text: '接入安全区与地牢 2 首 BGM', done: false }, { text: '打包 MVP 版本收集 5 位玩家盲测反馈', done: false }] },
+
+        { id: 13, title: '统一色板（Endesga 32/AAP-64）与视觉标杆图定型', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 32, mvp: false, date: '270220', notes: '在 Aseprite 中绘制一张包含地面、建筑、主角、怪物、UI 框的 Mockup 标杆图，统一明度对比与高精像素密度。', subtasks: [{ text: '选定主调色板并禁用高饱和杂色', done: false }, { text: '完成 1 张全要素实机 Mockup 标杆图', done: false }] },
+        { id: 14, title: '像素美术量产：32×32 多生态区瓦片与据点升级建筑', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 180, mvp: false, date: '270315', notes: '优先量产核心复用度高的 32×32 地形 Autotile（森林遗迹/熔岩矿洞/古堡）与据点 1~3 级外观演变。', subtasks: [{ text: '绘制 3 个异世界生态区 32×32 地形与自动瓦片规则', done: false }, { text: '绘制据点核心经营设施 1~3 级贴图', done: false }, { text: '补齐装备/材料/料理 32×32 道具图标集', done: false }] },
+        { id: 15, title: '像素动画量产：怪物、Boss 与 NPC 3 方向分级控帧', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 220, mvp: false, date: '270405', notes: '高精 3 方向分级控帧：主角+Boss 保持高帧精致度，普通怪物严格控在 4~8 帧（合理换色+换技能变种），NPC 以待机+气泡表情为主。', subtasks: [{ text: '完成 8~10 种怪物 3 方向控帧战斗动画（4~8帧）', done: false }, { text: '完成 3 个区域 Boss 高帧专属技能动画', done: false }, { text: '完成常驻 NPC 待机动画与对话半身像素立绘', done: false }] },
+        { id: 16, title: '探索地图扩充（2~3 个异世界生态区与隐藏地牢）', priority: 'P1', status: '计划中', progress: 0, role: '策划剧情', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 90, mvp: false, date: '270425', notes: '设计捷径解锁、隐藏密室与资源分布梯度，让高级经营图纸必须通过深入探索获取。', subtasks: [{ text: '搭建生态区 1（迷雾森林遗迹）及捷径机关', done: false }, { text: '搭建生态区 2（熔岩矿脉）与生态区 3（沉没古堡）', done: false }] },
+        { id: 17, title: '完整模拟经营科技树、NPC 入驻与好感度系统', priority: 'P1', status: '计划中', progress: 0, role: '经营系统', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 80, mvp: false, date: '270515', notes: '探索营救或招揽 NPC 入驻据点后解锁专属商店/被动加成，避免复杂的独立村民寻路 AI。', subtasks: [{ text: '配置完整经营建筑升级树与配方库', done: false }, { text: '实现 NPC 入驻据点事件与好感度赠礼逻辑', done: false }] },
+        { id: 31, title: '方案C换装架构与三武器模组（剑/斧近战 + 远程施法）', priority: 'P1', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 56, mvp: false, date: '270525', notes: '采用 VisualRoot 统一 scale.x=-1 镜像 + WeaponAnchor(Marker2D) 挂点 + WeaponData(Resource) 数据驱动：支持「剑类轻快挥砍(MELEE_SWORD)」「斧类重劈蓄力(MELEE_AXE)」「远程法杖施法(RANGED_MAGIC)」三套攻击模组，差异化配置 Hitbox、击退、顿帧、MuzzlePoint 弹道与 MP 消耗，并接入存档与 HUD 装备对比。', subtasks: [{ text: '搭建 VisualRoot 统一镜像与 WeaponAnchor/MuzzlePoint/MeleeHitbox 场景树', done: false }, { text: '设计 WeaponData（含剑/斧/法杖三 AttackMode、击退与顿帧参数）与 ArmorData 资源', done: false }, { text: '实现剑快斩、斧重劈（高伤强击退重顿帧）与远程施法弹道发射逻辑', done: false }, { text: '实现属性重算、存档持久化与 HUD 装备穿脱对比弹窗', done: false }] },
+        { id: 32, title: '方案C美术：三模组攻击动画、武器贴图、Shader换色与精选帽子', priority: 'P1', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 84, mvp: false, date: '270610', notes: '主角只需画 3 套通用 3 方向攻击身姿（剑快斩 6~8 帧、斧重劈 8~10 帧、举杖施法 6~8 帧，复用 Aseprite 分层与 Linked Cels）；武器画 12~18 把静态贴图（剑/斧/法杖）挂 Marker2D；衣服/围巾用 1D Palette Swap Shader（Lossless 色条）零帧数换色；精选 2~3 顶标志性帽子同步层。', subtasks: [{ text: '制作主角 3 方向三套通用攻击动画（剑快斩/斧重劈/法杖施法）与挂点轨道', done: false }, { text: '绘制剑/斧/法杖共 12~18 把独立武器静态贴图与刀光/砸地/魔法弹特效', done: false }, { text: '制作源/目标 1D 调色板色条（Lossless导入）并调通 Palette Swap Shader', done: false }, { text: '制作 2~3 顶标志性可换形帽子 3 方向同步图层', done: false }] },
+        { id: 18, title: '主线章节编写与菱形分支多结局实现', priority: 'P1', status: '计划中', progress: 0, role: '策划剧情', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 96, mvp: false, date: '270605', notes: '局部选择改变任务解法与阵营声望，主干收束防止剧情树指数爆炸，最终分化出 2~3 个鲜明结局。', subtasks: [{ text: '完成主线 1~4 章全部 Dialogic 剧本', done: false }, { text: '实现支线委托系统与 3 个分支结局演出', done: false }] },
+        { id: 19, title: '内置交互 HUD（角色信息/装备栏、任务日志、地图、设置页）', priority: 'P1', status: '进行中', progress: 35, role: '程序架构', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 56, mvp: false, date: '270620', notes: '对标商业 RPG HUD：整合角色属性面板（含武器/防具穿脱槽位与属性对比）、可追踪任务日志、区域小地图/大地图切换及完整音画设置页。', subtasks: [{ text: 'HUD-角色信息与装备穿脱面板', done: true }, { text: 'HUD-任务日志与分支进度追踪', done: false }, { text: 'HUD-区域小地图与据点快速传送', done: false }, { text: 'HUD-设置页面（音量总线/分辨率/全屏）', done: false }] },
+        { id: 20, title: '音频总线、BGM 跨场景淡入淡出与随机音高 SFX', priority: 'P1', status: '计划中', progress: 0, role: '音频音效', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 36, mvp: false, date: '270630', notes: '配置 Master→BGM/SFX/Ambience 三总线；高频脚步/挥砍/采集必须用 AudioStreamRandomizer 设置音高浮动防听觉疲劳。', subtasks: [{ text: '配置 Godot AudioBus 与全局 AudioManager', done: false }, { text: '实现 Tween BGM 跨场景平滑 Crossfade', done: false }, { text: '为高频 SFX 配置 AudioStreamRandomizer', done: false }] },
+        { id: 21, title: '早期宣发：实机切片录制与 Steam 商店页搭建', priority: 'P1', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段2：管线定型与量产', hours: 24, mvp: false, date: '270710', notes: '不要等到发售前才建商店页！画面定型后立即上线 Steam 页面并发布 Devlog 攒愿望单。', subtasks: [{ text: '剪辑 30 秒核心玩法实机 GIF 与预告短片', done: false }, { text: '准备 Capsule 图与中英文 Steam 商店页文案', done: false }] },
+
+        { id: 22, title: '战斗手感 Juice（顿帧 Hitstop、震屏、闪白 Shader、粒子）', priority: 'P2', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 40, mvp: false, date: '270728', notes: '加入 40~70ms 命中顿帧、伤害跳字、受击白色闪光 CanvasItem Shader、刀光与掉落物弹跳 Tween。', subtasks: [{ text: '编写通用受击闪白 Shader 与草丛摇曳 Shader', done: false }, { text: '接入 Hitstop 顿帧与 PhantomCamera 震动', done: false }, { text: '添加伤害飘字与像素粒子特效', done: false }] },
+        { id: 23, title: '2D 昼夜光影（CanvasModulate + PointLight2D）与环境音', priority: 'P2', status: '计划中', progress: 0, role: '像素美术', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 36, mvp: false, date: '270812', notes: '用昼夜色温曲线调制全局光，火把/魔法阵加 PointLight2D，同步触发夜晚篝火噼啪声与虫鸣环境音。', subtasks: [{ text: '实现昼夜时间流逝与 CanvasModulate 渐变', done: false }, { text: '为营地灯火与地牢光源配置 PointLight2D', done: false }, { text: '按时间/生态区切换 Ambience 环境音轨', done: false }] },
+        { id: 24, title: '经营经济与战斗难度数值平衡调优', priority: 'P2', status: '计划中', progress: 0, role: '经营系统', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 48, mvp: false, date: '270828', notes: '重点排查“经营刷钱过快导致战斗丧失意义”或“材料掉率过低导致卡关”的经济断层。', subtasks: [{ text: '用表格验算各阶段金币产出与消耗曲线', done: false }, { text: '调整 Boss 血量曲线与武器升级性价比', done: false }] },
+        { id: 25, title: '手柄完整适配、键位自定义与新手引导', priority: 'P2', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 32, mvp: false, date: '270910', notes: 'UI 焦点导航支持手柄十字键，所有提示图标根据当前最后一次输入设备动态切换键鼠/手柄图标。', subtasks: [{ text: '完善 UI Focus Neighbors 支持全手柄操作', done: false }, { text: '制作动态按键提示图标与新手引导气泡', done: false }] },
+        { id: 26, title: 'GUT 自动化测试（验证背包、存档与剧情 Flag）', priority: 'P2', status: '计划中', progress: 0, role: '程序架构', owner: '独立开发者', phase: '阶段3：手感与平衡打磨', hours: 24, mvp: false, date: '270920', notes: '用 GUT 编写核心逻辑回归测试，防止修一个剧情 Bug 破坏经营或存档兼容性。', subtasks: [{ text: '安装 GUT 插件并编写背包堆叠/合成测试', done: false }, { text: '编写存档序列化往返一致性测试用例', done: false }] },
+
+        { id: 27, title: 'Steam 新品节免费 Demo 打包与反馈收集', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 32, mvp: false, date: '271005', notes: 'Demo 控制在 30~45 分钟精华体验，片尾引导加入愿望单并附带快捷 Bug 反馈入口。', subtasks: [{ text: '裁剪 Demo 专属分支并测试 Windows/Linux 导出', done: false }, { text: '参加新品节直播并收集玩家通关数据', done: false }] },
+        { id: 28, title: '多分辨率、长周期存档兼容与剧情分支死锁测试', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 40, mvp: false, date: '271020', notes: '测试 16:9 / 16:10(Steam Deck) / 21:9 黑边与 UI 锚点，排查任务道具误丢弃导致的死锁。', subtasks: [{ text: '全剧情分支走查与关键道具防丢保护', done: false }, { text: '多分辨率与窗口/全屏切换回归测试', done: false }] },
+        { id: 29, title: 'Steam SDK（云存档/成就）与中文字体/文本终审', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 28, mvp: false, date: '271105', notes: '集成 GodotSteam 配置 Steam Cloud 存档路径与核心成就触发，通读全部剧情文本消除错别字。', subtasks: [{ text: '接入 GodotSteam 成就与云存档验证', done: false }, { text: '全剧本错别字与对话框换行溢出排查', done: false }] },
+        { id: 30, title: '正式发售与首月高频补丁维护', priority: 'P3', status: '计划中', progress: 0, role: '测试发布', owner: '独立开发者', phase: '阶段4：测试与正式发布', hours: 24, mvp: false, date: '271120', notes: '做好旧版本存档自动迁移逻辑，发售首周每日响应社区崩溃日志与数值微调。', subtasks: [{ text: '完成正式版 Build 上传与发售宣发', done: false }, { text: '收集玩家反馈发布首周平衡与修复补丁', done: false }] }
+      ];
+
+      let state = {
+        tasks: [],
+        view: 'table',
+        groupBy: 'priority',
+        statusFilter: 'all',
+        mvpOnly: false,
+        search: '',
+        collapsedGroups: {},
+        editingId: null,
+        updatedAt: 0
+      };
+
+      let syncCfg = {
+        token: '',
+        gistId: '',
+        filename: GIST_FILENAME,
+        autoSync: true,
+        autoPull: true,
+        lastSyncAt: 0
+      };
+
+      let syncRuntime = {
+        status: 'unconfigured',
+        error: '',
+        dirty: false,
+        debounceTimer: null
+      };
+
+      function cloneDefaults() { return JSON.parse(JSON.stringify(DEFAULT_TASKS)); }
+
+      function loadSyncCfg() {
+        try {
+          const raw = localStorage.getItem(SYNC_CFG_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            syncCfg = Object.assign({}, syncCfg, parsed || {});
+          }
+        } catch (e) {}
+        if (!syncCfg.filename) syncCfg.filename = GIST_FILENAME;
+        syncRuntime.status = (syncCfg.token && syncCfg.gistId) ? (syncCfg.lastSyncAt ? 'synced' : 'ready') : (syncCfg.token ? 'ready' : 'unconfigured');
+      }
+
+      function saveSyncCfg() {
+        try {
+          localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
+              const isUntouchedTemplate = !Number(parsed.updatedAt);
+              if (!isUntouchedTemplate) {
+                state.tasks = parsed.tasks;
+                state.groupBy = parsed.groupBy || 'priority';
+                state.collapsedGroups = parsed.collapsedGroups || {};
+                state.updatedAt = Number(parsed.updatedAt) || Date.now();
+                return;
+              }
+            }
+          }
+        } catch (e) {}
+        state.tasks = cloneDefaults();
+        state.updatedAt = 0;
+      }
+
+      function saveState(skipAutoSync) {
+        if (!skipAutoSync) {
+          state.updatedAt = Date.now();
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            tasks: state.tasks,
+            groupBy: state.groupBy,
+            collapsedGroups: state.collapsedGroups,
+            updatedAt: state.updatedAt
+          }));
+        } catch (e) {}
+        if (!skipAutoSync && syncCfg.autoSync && syncCfg.token && syncCfg.gistId) {
+          syncRuntime.dirty = true;
+          updateSyncIndicator();
+          scheduleAutoPush();
+        }
+      }
+
+      function formatSyncTime(ts) {
+        if (!ts) return '尚未同步过云端数据';
+        const d = new Date(ts);
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      function updateSyncIndicator() {
+        const dot = document.getElementById('sync-status-dot');
+        const txt = document.getElementById('sync-status-text');
+        const quickBtn = document.getElementById('sync-quick-pull-btn');
+        if (!dot || !txt) return;
+
+        const hasToken = !!(syncCfg.token || '').trim();
+        const hasGist = !!(syncCfg.gistId || '').trim();
+        if (quickBtn) quickBtn.classList.toggle('hidden', !(hasToken && hasGist));
+
+        if (!hasToken) {
+          dot.style.background = '#94a3b8';
+          txt.textContent = '云同步未配置';
+          return;
+        }
+        if (syncRuntime.status === 'syncing') {
+          dot.style.background = '#eab308';
+          txt.textContent = '云同步中...';
+          return;
+        }
+        if (syncRuntime.status === 'error') {
+          dot.style.background = '#dc2626';
+          txt.textContent = '同步失败';
+          return;
+        }
+        if (!hasGist) {
+          dot.style.background = '#3b82f6';
+          txt.textContent = '待首次上传';
+          return;
+        }
+        if (syncRuntime.dirty) {
+          dot.style.background = '#f59e0b';
+          txt.textContent = '待上传云端';
+          return;
+        }
+        dot.style.background = '#16a34a';
+        if (syncCfg.lastSyncAt) {
+          const d = new Date(syncCfg.lastSyncAt);
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          txt.textContent = `已同步 ${hh}:${mm}`;
+        } else {
+          txt.textContent = '已绑定 Gist';
+        }
+      }
+
+      function renderSyncModalState() {
+        const errBox = document.getElementById('sync-error-box');
+        const lastInfo = document.getElementById('sync-last-info');
+        if (errBox) {
+          if (syncRuntime.error) {
+            errBox.textContent = syncRuntime.error;
+            errBox.classList.remove('hidden');
+          } else {
+            errBox.classList.add('hidden');
+          }
+        }
+        if (lastInfo) {
+          lastInfo.textContent = syncCfg.lastSyncAt
+            ? `最近同步时间：${formatSyncTime(syncCfg.lastSyncAt)}`
+            : '尚未同步过云端数据';
+        }
+      }
+
+      function openSyncModal() {
+        document.getElementById('sync-token-input').value = syncCfg.token || '';
+        document.getElementById('sync-gist-input').value = syncCfg.gistId || '';
+        document.getElementById('sync-auto-push').checked = syncCfg.autoSync !== false;
+        document.getElementById('sync-auto-pull').checked = syncCfg.autoPull !== false;
+        renderSyncModalState();
+        document.getElementById('sync-backdrop').classList.remove('hidden');
+        document.getElementById('sync-modal').classList.remove('hidden');
+      }
+
+      function closeSyncModal() {
+        document.getElementById('sync-backdrop').classList.add('hidden');
+        document.getElementById('sync-modal').classList.add('hidden');
+      }
+
+      function syncInputsToConfig() {
+        syncCfg.token = document.getElementById('sync-token-input').value.trim();
+        syncCfg.gistId = document.getElementById('sync-gist-input').value.trim();
+        syncCfg.autoSync = document.getElementById('sync-auto-push').checked;
+        syncCfg.autoPull = document.getElementById('sync-auto-pull').checked;
+        saveSyncCfg();
+      }
+
+      function buildCloudPayload() {
+        return JSON.stringify({
+          version: 1,
+          updatedAt: state.updatedAt || Date.now(),
+          groupBy: state.groupBy,
+          collapsedGroups: state.collapsedGroups,
+          tasks: state.tasks
+        }, null, 2);
+      }
+
+      async function githubRequest(url, options) {
+        const token = (syncCfg.token || '').trim();
+        if (!token) throw new Error('请先填写 GitHub Personal Access Token (Classic)');
+        let res;
+        try {
+          res = await fetch(url, Object.assign({}, options, {
+            headers: Object.assign({
+              'Accept': 'application/vnd.github+json',
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }, (options && options.headers) || {})
+          }));
+        } catch (netErr) {
+          throw new Error('无法连接 GitHub（请检查网络/代理；若在内置预览沙箱中请求被拦截，请在浏览器打开本地文件或 GitHub Pages 网址使用）');
+        }
+        if (!res.ok) {
+          if (res.status === 401) throw new Error('401 Token 无效或已过期，请重新生成 Classic Token');
+          if (res.status === 403) throw new Error('403 权限不足或请求受限，请确认 Token 已勾选 gist 权限');
+          if (res.status === 404) throw new Error('404 找不到该 Gist ID，请检查 ID 是否正确或是否有访问权限');
+          throw new Error(`GitHub 接口错误 (${res.status})`);
+        }
+        return res.json();
+      }
+
+      function scheduleAutoPush() {
+        clearTimeout(syncRuntime.debounceTimer);
+        syncRuntime.debounceTimer = setTimeout(() => {
+          pushToGist(true);
+        }, 2000);
+      }
+
+      async function pushToGist(silent) {
+        if (!syncCfg.token) {
+          if (!silent) {
+            syncRuntime.error = '请先填写 GitHub Token';
+            renderSyncModalState();
+          }
+          return;
+        }
+        syncRuntime.status = 'syncing';
+        syncRuntime.error = '';
+        updateSyncIndicator();
+        renderSyncModalState();
+
+        try {
+          if (!state.updatedAt) state.updatedAt = Date.now();
+          const payloadStr = buildCloudPayload();
+          const files = {};
+          files[syncCfg.filename || GIST_FILENAME] = { content: payloadStr };
+
+          let data;
+          if (!syncCfg.gistId) {
+            data = await githubRequest('https://api.github.com/gists', {
+              method: 'POST',
+              body: JSON.stringify({
+                description: 'Godot 4 2D Pixel RPG Development Tracker Data',
+                public: false,
+                files
+              })
+            });
+            syncCfg.gistId = data.id;
+            const gistInput = document.getElementById('sync-gist-input');
+            if (gistInput) gistInput.value = data.id;
+          } else {
+            data = await githubRequest(`https://api.github.com/gists/${encodeURIComponent(syncCfg.gistId)}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ files })
+            });
+          }
+
+          syncCfg.lastSyncAt = Date.now();
+          syncRuntime.dirty = false;
+          syncRuntime.status = 'synced';
+          saveSyncCfg();
+          saveState(true);
+          updateSyncIndicator();
+          renderSyncModalState();
+          if (!silent) showToast('已成功上传进度到私有 Gist');
+        } catch (err) {
+          syncRuntime.status = 'error';
+          syncRuntime.error = err.message || '上传失败';
+          updateSyncIndicator();
+          renderSyncModalState();
+          if (!silent) showToast(syncRuntime.error);
+        }
+      }
+
+      async function pullFromGist(opts) {
+        const silent = !!(opts && opts.silent);
+        const onlyIfNewer = !!(opts && opts.onlyIfNewer);
+        if (!syncCfg.token || !syncCfg.gistId) {
+          if (!silent) {
+            syncRuntime.error = '拉取需要同时填写 GitHub Token 和 Gist ID';
+            renderSyncModalState();
+          }
+          return;
+        }
+        syncRuntime.status = 'syncing';
+        syncRuntime.error = '';
+        updateSyncIndicator();
+        renderSyncModalState();
+
+        try {
+          const data = await githubRequest(`https://api.github.com/gists/${encodeURIComponent(syncCfg.gistId)}`, {
+            method: 'GET'
+          });
+          const files = data.files || {};
+          const targetFile = files[syncCfg.filename || GIST_FILENAME] || Object.values(files).find(f => f && f.filename && f.filename.endsWith('.json'));
+          if (!targetFile) throw new Error('该 Gist 中未找到 JSON 进度文件');
+
+          let content = targetFile.content;
+          if (targetFile.truncated && targetFile.raw_url) {
+            const rawRes = await fetch(targetFile.raw_url);
+            content = await rawRes.text();
+          }
+
+          const parsed = JSON.parse(content);
+          const cloudTasks = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.tasks) ? parsed.tasks : null);
+          if (!cloudTasks) throw new Error('云端 JSON 数据格式不正确');
+
+          const cloudUpdatedAt = Number(parsed && parsed.updatedAt) || 0;
+          if (onlyIfNewer && state.updatedAt && cloudUpdatedAt && cloudUpdatedAt <= state.updatedAt) {
+            syncCfg.lastSyncAt = Date.now();
+            if (state.updatedAt > cloudUpdatedAt) syncRuntime.dirty = true;
+            syncRuntime.status = 'synced';
+            saveSyncCfg();
+            updateSyncIndicator();
+            renderSyncModalState();
+            return;
+          }
+
+          state.tasks = cloudTasks;
+          if (parsed && parsed.groupBy) {
+            state.groupBy = parsed.groupBy;
+            const grpSel = document.getElementById('group-by');
+            if (grpSel) grpSel.value = state.groupBy;
+          }
+          if (parsed && parsed.collapsedGroups) state.collapsedGroups = parsed.collapsedGroups;
+          state.updatedAt = cloudUpdatedAt || Date.now();
+          saveState(true);
+
+          syncCfg.lastSyncAt = Date.now();
+          syncRuntime.dirty = false;
+          syncRuntime.status = 'synced';
+          saveSyncCfg();
+          updateSyncIndicator();
+          renderSyncModalState();
+          render();
+          showToast(onlyIfNewer ? '已从云端自动同步最新进度' : `已从云端拉取 ${cloudTasks.length} 条任务`);
+        } catch (err) {
+          syncRuntime.status = 'error';
+          syncRuntime.error = err.message || '拉取失败';
+          updateSyncIndicator();
+          renderSyncModalState();
+          if (!silent) showToast(syncRuntime.error);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function getFilteredTasks() {
+        const q = state.search.trim().toLowerCase();
+        return state.tasks.filter(t => {
+          if (state.mvpOnly && !t.mvp) return false;
+          if (state.statusFilter !== 'all' && t.status !== state.statusFilter) return false;
+          if (q) {
+            const hay = `${t.title} ${t.role} ${t.owner} ${t.phase} ${t.notes || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function getGroups(tasks) {
+        const map = new Map();
+        let keys = [];
+        if (state.groupBy === 'priority') keys = ['P0', 'P1', 'P2', 'P3'];
+        else if (state.groupBy === 'status') keys = ['计划中', '进行中', '已完成', '已延后'];
+        else if (state.groupBy === 'phase') keys = [...PHASE_ORDER];
+        else if (state.groupBy === 'role') keys = Object.keys(ROLE_META);
+
+        keys.forEach(k => map.set(k, []));
+        tasks.forEach(t => {
+          const k = t[state.groupBy] || '未分组';
+          if (!map.has(k)) map.set(k, []);
+          map.get(k).push(t);
+        });
+
+        const hasFilter = state.search.trim() || state.mvpOnly || state.statusFilter !== 'all';
+        const result = [];
+        map.forEach((items, key) => {
+          if (!hasFilter || items.length > 0) result.push({ key, items });
+        });
+        return result;
+      }
+
+      function renderKPIs() {
+        const total = state.tasks.length;
+        const doneCount = state.tasks.filter(t => t.status === '已完成').length;
+        const totalHours = state.tasks.reduce((s, t) => s + (Number(t.hours) || 0), 0);
+        const doneHours = state.tasks.reduce((s, t) => s + ((Number(t.hours) || 0) * (Number(t.progress) || 0) / 100), 0);
+        const overallPct = totalHours > 0 ? Math.round((doneHours / totalHours) * 100) : 0;
+
+        const mvpTasks = state.tasks.filter(t => t.mvp);
+        const mvpHours = mvpTasks.reduce((s, t) => s + (Number(t.hours) || 0), 0);
+        const mvpDoneHours = mvpTasks.reduce((s, t) => s + ((Number(t.hours) || 0) * (Number(t.progress) || 0) / 100), 0);
+        const mvpPct = mvpHours > 0 ? Math.round((mvpDoneHours / mvpHours) * 100) : 0;
+
+        const kpis = [
+          { label: '需求总数 / 已完成', val: `${total} 条 / ${doneCount} 完成`, sub: `进行中 ${state.tasks.filter(t => t.status === '进行中').length} 条`, pct: total ? Math.round(doneCount / total * 100) : 0 },
+          { label: '总体加权进度', val: `${overallPct}%`, sub: '按预估工时加权计算', pct: overallPct },
+          { label: 'MVP 闭环进度', val: `${mvpPct}%`, sub: `${mvpTasks.length} 条核心项 · 约 ${mvpHours}h`, pct: mvpPct },
+          { label: '预估总工时参考', val: `${Math.round(doneHours)} / ${totalHours} h`, sub: `全职约 ${Math.ceil(totalHours / 160)} 月 · 兼职约 ${Math.ceil(totalHours / 60)} 月`, pct: overallPct }
+        ];
+
+        document.getElementById('kpi-bar').innerHTML = kpis.map(k => `
+          <div class="kpi-item">
+            <div class="kpi-top"><span>${escapeHtml(k.label)}</span><span class="tabular-nums">${k.pct}%</span></div>
+            <div class="kpi-val tabular-nums">${escapeHtml(k.val)}</div>
+            <div class="kpi-sub">${escapeHtml(k.sub)}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderGroupBadge(groupKey) {
+        if (state.groupBy === 'priority' && PRIORITY_META[groupKey]) {
+          const m = PRIORITY_META[groupKey];
+          return `<span class="pill-btn" style="background:${m.bg};color:${m.text};font-weight:600;">${escapeHtml(m.label)}</span><span style="color:#64748b;">${escapeHtml(m.desc)}</span>`;
+        }
+        if (state.groupBy === 'status' && STATUS_META[groupKey]) {
+          const m = STATUS_META[groupKey];
+          return `<span class="pill-btn" style="background:${m.bg};color:${m.text};border:1px solid ${m.border};">${escapeHtml(groupKey)}</span>`;
+        }
+        if (state.groupBy === 'role' && ROLE_META[groupKey]) {
+          const m = ROLE_META[groupKey];
+          return `<span class="role-pill"><span class="role-avatar" style="background:${m.color}">${escapeHtml(m.short)}</span>${escapeHtml(groupKey)}</span>`;
+        }
+        return `<span class="pill-btn" style="background:#2563eb;color:#fff;font-weight:600;">${escapeHtml(groupKey)}</span>`;
+      }
+
+      function renderPriorityPill(task) {
+        const m = PRIORITY_META[task.priority] || PRIORITY_META.P2;
+        return `<button data-action="pop-priority" data-id="${task.id}" class="pill-btn" style="background:${m.bg};color:${m.text};font-weight:600;min-width:36px;">${escapeHtml(m.label)}</button>`;
+      }
+
+      function renderStatusPill(task) {
+        const m = STATUS_META[task.status] || STATUS_META['计划中'];
+        return `<button data-action="pop-status" data-id="${task.id}" class="pill-btn" style="background:${m.bg};color:${m.text};border:1px solid ${m.border};">${escapeHtml(task.status)}</button>`;
+      }
+
+      function renderRoleCapsule(task) {
+        const m = ROLE_META[task.role] || { short: '开', color: '#64748b' };
+        return `<span class="role-pill"><span class="role-avatar" style="background:${m.color}">${escapeHtml(m.short)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(task.role)}</span></span>`;
+      }
+
+      function renderTableView() {
+        const filtered = getFilteredTasks();
+        const groups = getGroups(filtered);
+
+        if (groups.length === 0) {
+          return `<div class="card" style="padding:40px;text-align:center;"><strong>没有匹配的需求记录</strong><div style="color:#64748b;font-size:12px;margin-top:6px;">请尝试清空搜索或调整过滤条件</div></div>`;
+        }
+
+        let html = `
+          <div class="card table-card">
+            <div class="table-scroll">
+              <div class="table-inner">
+                <div class="table-head">
+                  <div style="text-align:center;">#</div>
+                  <div>需求名称</div>
+                  <div>优先级</div>
+                  <div>状态</div>
+                  <div>进度</div>
+                  <div>负责职能</div>
+                  <div>开发阶段</div>
+                  <div style="text-align:right;padding-right:8px;">工时</div>
+                  <div style="text-align:right;">计划日期</div>
+                </div>
+        `;
+
+        let rowCounter = 0;
+        groups.forEach(group => {
+          const isCollapsed = !!state.collapsedGroups[`${state.groupBy}:${group.key}`];
+          const groupHours = group.items.reduce((s, t) => s + (Number(t.hours) || 0), 0);
+          const avgPct = group.items.length ? Math.round(group.items.reduce((s, t) => s + (Number(t.progress) || 0), 0) / group.items.length) : 0;
+
+          html += `
+            <div class="group-block">
+              <div class="group-head">
+                <button data-action="toggle-group" data-group="${escapeHtml(group.key)}" class="group-toggle">
+                  <span style="width:14px;color:#64748b;">${isCollapsed ? '▸' : '▾'}</span>
+                  ${renderGroupBadge(group.key)}
+                  <span style="color:#64748b;" class="tabular-nums">${group.items.length} 条记录</span>
+                </button>
+                <div class="group-stats tabular-nums">
+                  <span>均进度 ${avgPct}%</span>
+                  <span>合计 ${groupHours}h</span>
+                </div>
+              </div>
+          `;
+
+          if (!isCollapsed) {
+            group.items.forEach(task => {
+              rowCounter += 1;
+              const subDone = (task.subtasks || []).filter(s => s.done).length;
+              const subTotal = (task.subtasks || []).length;
+              const subBadge = subTotal > 0 ? `<span class="sub-tag tabular-nums">${subDone}/${subTotal}</span>` : '';
+              const mvpBadge = task.mvp ? `<span class="mvp-tag">MVP</span>` : '';
+
+              html += `
+                <div data-row-id="${task.id}" class="table-row">
+                  <div style="text-align:center;color:#64748b;" class="tabular-nums">${rowCounter}</div>
+                  <div class="title-cell">
+                    <button data-action="open-drawer" data-id="${task.id}" class="title-btn" title="${escapeHtml(task.title)}">${escapeHtml(task.title)}</button>
+                    ${mvpBadge}
+                    ${subBadge}
+                  </div>
+                  <div>${renderPriorityPill(task)}</div>
+                  <div>${renderStatusPill(task)}</div>
+                  <div class="progress-cell">
+                    <div class="progress-track">
+                      <div data-bar-id="${task.id}" class="progress-fill" style="width:${task.progress}%;"></div>
+                      <input data-action="slide-progress" data-id="${task.id}" type="range" min="0" max="100" value="${task.progress}" class="progress-slider" title="拖动调整进度" />
+                    </div>
+                    <span data-pct-id="${task.id}" class="pct-text tabular-nums">${task.progress}%</span>
+                  </div>
+                  <div style="padding-right:8px;min-width:0;">${renderRoleCapsule(task)}</div>
+                  <div style="padding-right:8px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(task.phase)}">${escapeHtml(task.phase)}</div>
+                  <div style="text-align:right;padding-right:8px;color:#64748b;" class="tabular-nums">${task.hours}h</div>
+                  <div style="text-align:right;color:#64748b;" class="tabular-nums">${escapeHtml(task.date || '-')}</div>
+                </div>
+              `;
+            });
+
+            html += `
+              <div class="quick-add-row">
+                <button data-action="quick-add" data-group="${escapeHtml(group.key)}" class="quick-add-btn">
+                  <span class="plus-circle">+</span>
+                  <span>在「${escapeHtml(group.key)}」新增记录</span>
+                </button>
+              </div>
+            `;
+          }
+          html += `</div>`;
+        });
+
+        html += `</div></div></div>`;
+        return html;
+      }
+
+      function renderKanbanView() {
+        const filtered = getFilteredTasks();
+        const columns = ['计划中', '进行中', '已完成', '已延后'];
+        return `
+          <div class="kanban-grid">
+            ${columns.map(col => {
+              const items = filtered.filter(t => t.status === col);
+              const meta = STATUS_META[col];
+              return `
+                <div class="card kanban-col">
+                  <div class="kanban-col-head">
+                    <span class="pill-btn" style="background:${meta.bg};color:${meta.text};border:1px solid ${meta.border};">${col}</span>
+                    <span class="tabular-nums">${items.length} 条</span>
+                  </div>
+                  <div class="kanban-body">
+                    ${items.length === 0 ? `<div style="text-align:center;color:#94a3b8;padding:24px 0;font-size:12px;">暂无记录</div>` : items.map(t => {
+                      const pm = PRIORITY_META[t.priority] || PRIORITY_META.P2;
+                      return `
+                        <div class="kanban-card">
+                          <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span class="pill-btn" style="background:${pm.bg};color:${pm.text};font-weight:600;">${pm.label}</span>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                              ${t.mvp ? `<span class="mvp-tag">MVP</span>` : ''}
+                              <span style="font-size:12px;color:#64748b;" class="tabular-nums">${t.hours}h</span>
+                            </div>
+                          </div>
+                          <button data-action="open-drawer" data-id="${t.id}" class="title-btn" style="white-space:normal;line-height:1.4;">${escapeHtml(t.title)}</button>
+                          <div style="display:flex;align-items:center;gap:8px;">
+                            <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:${t.progress}%;"></div></div>
+                            <span style="font-size:12px;color:#64748b;" class="tabular-nums">${t.progress}%</span>
+                          </div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;">
+                            ${renderRoleCapsule(t)}
+                            ${renderStatusPill(t)}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderGuideView() {
+        return `
+          <div class="guide-grid">
+            <section class="card guide-card">
+              <h2>1. 核心闭环与 MVP 裁剪边界</h2>
+              <div class="sub-box">
+                <div><strong>探索与战斗（40% 获取端）</strong>：野外/地牢打怪、采集稀有素材、解救 NPC、获取图纸。</div>
+                <div><strong>模拟经营（40% 转化端）</strong>：返回据点建造设施、合成药水装备、交易赚钱、吸引 NPC 入驻。</div>
+                <div><strong>剧情走向（20% 驱动端）</strong>：经营发展度与探索进度触发事件，选择反哺据点风貌与区域解锁。</div>
+              </div>
+              <div class="guide-two-col">
+                <div class="sub-box">
+                  <strong style="color:#16a34a;">MVP 必做（30分钟切片）</strong>
+                  <ul style="margin:6px 0 0;padding-left:18px;color:#475569;">
+                    <li>1 个安全据点 + 1 野外 + 1 小地牢</li>
+                    <li>1 基础攻击 + 闪避 + 2 小怪 + 1 小 Boss</li>
+                    <li>2~3 个可建造/升级的据点经营设施</li>
+                    <li>3~5 主线节点 + 1 次有反馈的分支</li>
+                    <li>完整存档/读档 + 基础音效与 2 首 BGM</li>
+                  </ul>
+                </div>
+                <div class="sub-box">
+                  <strong style="color:#dc2626;">MVP 坚决砍掉（严禁提前做）</strong>
+                  <ul style="margin:6px 0 0;padding-left:18px;color:#475569;">
+                    <li>全套重度纸娃娃换装（后期改用独立武器挂点 + Shader 换色 + 精选帽子）</li>
+                    <li>大世界无缝地图、四季动态天气</li>
+                    <li>十几种武器流派与复杂技能树</li>
+                    <li>复杂村民 AI 作息表与庞大家具库</li>
+                    <li>多周目、成就系统、多语言本地化</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="card guide-card">
+              <h2>2. 高精 3 方向动画与音频单人管线</h2>
+              <div class="sub-box">
+                <strong>高精像素 3 方向分级管线（640×360 分辨率 / 32×32 瓦片 / 角色 ~64px）</strong>
+                <p style="margin:6px 0 0;color:#475569;">
+                  使用 <strong>Aseprite</strong> 画 <strong>下 / 上 / 右 3 个方向</strong>，朝左用 <code>VisualRoot.scale.x = -1</code> 统一镜像。<strong>分级控帧</strong>：主角待机 12~20 帧、跑步 8~12 帧、攻击 6~10 帧（配残影与顿帧）；普通怪物控在 4~8 帧，NPC 以待机+气泡为主。利用 Aseprite 拆层与 <strong>Linked Cels</strong> 复用，按角色分图集导出防超纹理上限。
+                </p>
+              </div>
+              <div class="sub-box">
+                <strong>方案 C 换装与三武器模组规范（剑快斩 + 斧重劈 + 远程施法）</strong>
+                <p style="margin:6px 0 0;color:#475569;">
+                  主角只画 3 套通用攻击身姿（<code>MELEE_SWORD</code> 轻快斩、<code>MELEE_AXE</code> 重劈高顿帧、<code>RANGED_MAGIC</code> 举杖施法）。武器画静态贴图挂 <code>WeaponAnchor (Marker2D)</code>，法袍/围巾用 <strong>1D Palette Swap Shader</strong>（色条需 <code>Lossless</code> 导入且与眼睛色值错开）零帧数换色，精选 2~3 顶帽子做同步帧层。
+                </p>
+              </div>
+              <div class="sub-box">
+                <strong>音频工程规范：总线分离 + 随机防疲劳</strong>
+                <p style="margin:6px 0 0;color:#475569;">
+                  音效用 <strong>ChipTone / jsfxr</strong> 生成，配 <strong>Audacity</strong> 剪辑；BGM 前期选 <strong>DOVA-SYNDROME</strong> 或 itch.io 商用包。在 Godot 建 <code>Master → BGM / SFX / Ambience</code> 三总线，用 <code>Tween</code> 淡入淡出切歌；高频脚步/挥砍用 <code>AudioStreamRandomizer</code> 浮动音高（0.9~1.1）。
+                </p>
+              </div>
+            </section>
+
+            <section class="card guide-card">
+              <h2>3. Godot 4 插件与素材推荐（按优先级）</h2>
+              <div class="sub-box" style="display:flex;gap:8px;align-items:flex-start;">
+                <span class="pill-btn" style="background:#df7a81;color:#fff;font-weight:600;">P0</span>
+                <div><strong>Dialogic 2 / Dialogue Manager</strong>（剧情分支刚需）、<strong>Aseprite Wizard</strong>（源文件直连同步动画）、<strong>Phantom Camera</strong>（平滑镜头与震屏）、<strong>Fusion Pixel / 方舟像素字体</strong>（中文防糊）。</div>
+              </div>
+              <div class="sub-box" style="display:flex;gap:8px;align-items:flex-start;">
+                <span class="pill-btn" style="background:#d2ae5a;color:#fff;font-weight:600;">P1</span>
+                <div><strong>Sprout Lands / Mystic Woods / Mana Seed</strong>（itch.io 像素原型与商用美术）、<strong>Lospec</strong>（Endesga 32 / AAP-64 调色板）、<strong>Sound Manager</strong>（音频管理）、<strong>Git + Obsidian</strong>。</div>
+              </div>
+              <div class="sub-box" style="display:flex;gap:8px;align-items:flex-start;">
+                <span class="pill-btn" style="background:#5a96e3;color:#fff;font-weight:600;">P2</span>
+                <div><strong>GUT (Godot Unit Test)</strong>（背包/存档自动化回归测试）、<strong>Godot State Charts</strong>（复杂 Boss/UI 状态机）、<strong>GodotSteam</strong>（云存档与成就）。</div>
+              </div>
+            </section>
+
+            <section class="card guide-card">
+              <h2>4. 个人独立开发 7 条核心避坑法则</h2>
+              <ol style="margin:0;padding-left:18px;color:#475569;display:flex;flex-direction:column;gap:6px;">
+                <li><strong style="color:#1f2329;">严防剧情树爆炸</strong>：采用「局部发散、主干收束」的菱形结构，靠隐藏声望变量收束 2~3 个结局。</li>
+                <li><strong style="color:#1f2329;">严禁手绘全套纸娃娃换装</strong>：高精 3 方向切忌为每件装备重画 20 帧！采用「武器 <code>Marker2D</code> 独立挂点 + 衣服 Palette Swap 换色 Shader + 仅 2~3 顶标志性帽子换形」。</li>
+                <li><strong style="color:#1f2329;">数据与场景分离</strong>：建筑、宝箱、装备槽、Flag 统一存入 <code>GameState</code>，切图/读档时根据数据重建。</li>
+                <li><strong style="color:#1f2329;">别写十万字设定集</strong>：先跑通 30 分钟可玩切片，世界观随地图开发边填肉。</li>
+                <li><strong style="color:#1f2329;">Call Down, Signal Up</strong>：严禁深层 <code>get_parent()</code> 硬引用，跨系统通信走 EventBus。</li>
+                <li><strong style="color:#1f2329;">统一比精致更重要</strong>：保持 <code>32×32</code> 瓦片与高精角色一致的像素密度，别把高清矢量 UI 硬塞进像素画面。</li>
+                <li><strong style="color:#1f2329;">每周可玩构建</strong>：每周末录 15 秒实机进度视频，用正反馈对抗 3~6 个月的倦怠期。</li>
+              </ol>
+            </section>
+          </div>
+        `;
+      }
+
+      function render() {
+        document.querySelectorAll('.view-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === state.view);
+        });
+        renderKPIs();
+        const main = document.getElementById('main-content');
+        if (state.view === 'table') main.innerHTML = renderTableView();
+        else if (state.view === 'kanban') main.innerHTML = renderKanbanView();
+        else main.innerHTML = renderGuideView();
+      }
+
+      function syncStatusFromProgress(task, newProgress) {
+        task.progress = Math.max(0, Math.min(100, Number(newProgress) || 0));
+        if (task.status === '已延后') return;
+        if (task.progress === 0) task.status = '计划中';
+        else if (task.progress === 100) task.status = '已完成';
+        else task.status = '进行中';
+      }
+
+      function openPopover(anchorEl, options, onSelect) {
+        const pop = document.getElementById('inline-popover');
+        pop.innerHTML = options.map(opt => `<button data-pop-val="${escapeHtml(opt.value)}" class="dropdown-item">${opt.badgeHtml || escapeHtml(opt.label)}</button>`).join('');
+        const rect = anchorEl.getBoundingClientRect();
+        pop.classList.remove('hidden');
+        const top = Math.min(window.innerHeight - pop.offsetHeight - 8, rect.bottom + 4);
+        const left = Math.min(window.innerWidth - pop.offsetWidth - 8, rect.left);
+        pop.style.top = `${Math.max(8, top)}px`;
+        pop.style.left = `${Math.max(8, left)}px`;
+        pop._handler = onSelect;
+      }
+
+      function closePopover() { document.getElementById('inline-popover').classList.add('hidden'); }
+
+      function renderSubtasks(task) {
+        const subs = task.subtasks || [];
+        const done = subs.filter(s => s.done).length;
+        document.getElementById('subtask-count').textContent = `${done}/${subs.length}`;
+        const list = document.getElementById('subtask-list');
+        if (subs.length === 0) {
+          list.innerHTML = `<div style="color:#94a3b8;padding:6px 0;">暂无子任务，可在下方添加验收条目</div>`;
+          return;
+        }
+        list.innerHTML = subs.map((s, idx) => `
+          <div class="subtask-row">
+            <label style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer;">
+              <input type="checkbox" data-sub-idx="${idx}" ${s.done ? 'checked' : ''} class="subtask-check" />
+              <span style="${s.done ? 'text-decoration:line-through;color:#94a3b8;' : ''}">${escapeHtml(s.text)}</span>
+            </label>
+            <button data-del-sub="${idx}" style="border:none;background:none;color:#94a3b8;cursor:pointer;font-size:14px;">×</button>
+          </div>
+        `).join('');
+      }
+
+      function openDrawer(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        state.editingId = taskId;
+        document.getElementById('drawer-id-badge').textContent = `#${task.id}`;
+        document.getElementById('edit-title').value = task.title;
+        document.getElementById('edit-priority').value = task.priority;
+        document.getElementById('edit-status').value = task.status;
+        document.getElementById('edit-progress').value = task.progress;
+        document.getElementById('edit-progress-val').textContent = `${task.progress}%`;
+        document.getElementById('edit-phase').value = task.phase;
+        document.getElementById('edit-role').value = task.role;
+        document.getElementById('edit-owner').value = task.owner || '';
+        document.getElementById('edit-hours').value = task.hours || 8;
+        document.getElementById('edit-date').value = task.date || '';
+        document.getElementById('edit-mvp').checked = !!task.mvp;
+        document.getElementById('edit-notes').value = task.notes || '';
+        renderSubtasks(task);
+        document.getElementById('drawer-backdrop').classList.remove('hidden');
+        document.getElementById('task-drawer').classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        state.editingId = null;
+        document.getElementById('drawer-backdrop').classList.add('hidden');
+        document.getElementById('task-drawer').classList.add('hidden');
+      }
+
+      function saveDrawerEdits() {
+        const task = state.tasks.find(t => t.id === state.editingId);
+        if (!task) return;
+        task.title = document.getElementById('edit-title').value.trim() || '未命名需求';
+        task.priority = document.getElementById('edit-priority').value;
+        task.status = document.getElementById('edit-status').value;
+        task.progress = Number(document.getElementById('edit-progress').value) || 0;
+        task.phase = document.getElementById('edit-phase').value;
+        task.role = document.getElementById('edit-role').value;
+        task.owner = document.getElementById('edit-owner').value.trim() || '独立开发者';
+        task.hours = Math.max(1, Number(document.getElementById('edit-hours').value) || 8);
+        task.date = document.getElementById('edit-date').value.trim();
+        task.mvp = document.getElementById('edit-mvp').checked;
+        task.notes = document.getElementById('edit-notes').value;
+        saveState();
+        closeDrawer();
+        render();
+        showToast('已保存需求修改');
+      }
+
+      function createNewTask(preset) {
+        const nextId = state.tasks.reduce((m, t) => Math.max(m, t.id), 0) + 1;
+        const now = new Date();
+        const yy = String(now.getFullYear()).slice(-2);
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+
+        const newTask = Object.assign({
+          id: nextId,
+          title: '新建研发需求',
+          priority: 'P1',
+          status: '计划中',
+          progress: 0,
+          role: '程序架构',
+          owner: '独立开发者',
+          phase: '阶段1：MVP 核心闭环',
+          hours: 16,
+          mvp: false,
+          date: `${yy}${mm}${dd}`,
+          notes: '',
+          subtasks: []
+        }, preset || {});
+        if (newTask.status === '已完成') newTask.progress = 100;
+        state.tasks.push(newTask);
+        saveState();
+        render();
+        openDrawer(newTask.id);
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function csvCell(val) {
+        return `"${String(val == null ? '' : val).replace(/"/g, '""')}"`;
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.view-tab').forEach(btn => {
+          btn.addEventListener('click', () => { state.view = btn.dataset.view; render(); });
+        });
+
+        const searchInput = document.getElementById('search-input');
+        const clearSearch = document.getElementById('clear-search');
+        searchInput.addEventListener('input', () => {
+          state.search = searchInput.value;
+          clearSearch.classList.toggle('hidden', !state.search);
+          render();
+        });
+        clearSearch.addEventListener('click', () => {
+          state.search = '';
+          searchInput.value = '';
+          clearSearch.classList.add('hidden');
+          render();
+        });
+
+        document.getElementById('group-by').addEventListener('change', e => { state.groupBy = e.target.value; saveState(); render(); });
+        document.getElementById('status-filter').addEventListener('change', e => { state.statusFilter = e.target.value; render(); });
+        document.getElementById('mvp-only').addEventListener('change', e => { state.mvpOnly = e.target.checked; render(); });
+        document.getElementById('expand-all-btn').addEventListener('click', () => { state.collapsedGroups = {}; saveState(); render(); });
+        document.getElementById('collapse-all-btn').addEventListener('click', () => {
+          getGroups(getFilteredTasks()).forEach(g => { state.collapsedGroups[`${state.groupBy}:${g.key}`] = true; });
+          saveState();
+          render();
+        });
+        document.getElementById('new-task-top').addEventListener('click', () => createNewTask());
+
+        const dataMenu = document.getElementById('data-menu');
+        document.getElementById('data-menu-btn').addEventListener('click', e => { e.stopPropagation(); dataMenu.classList.toggle('hidden'); });
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+          const header = ['序号', '需求名称', '优先级', '状态', '进度(%)', '负责职能', '指派人', '开发阶段', 'MVP范围', '预估工时(h)', '计划日期', '实施备注'];
+          const rows = state.tasks.map((t, i) => [
+            i + 1, t.title, t.priority, t.status, t.progress, t.role, t.owner || '独立开发者', t.phase, t.mvp ? '是' : '否', t.hours, t.date, t.notes || ''
+          ].map(csvCell).join(','));
+          downloadFile('Godot_Pixel_RPG_计划表.csv', '\uFEFF' + [header.map(csvCell).join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
+          dataMenu.classList.add('hidden');
+          showToast('已导出 CSV（可直接导入飞书多维表格）');
+        });
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          downloadFile('Godot_Pixel_RPG_备份.json', buildCloudPayload(), 'application/json');
+          dataMenu.classList.add('hidden');
+          showToast('已导出 JSON 备份');
+        });
+        document.getElementById('import-json-input').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              const importedTasks = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.tasks) ? parsed.tasks : null);
+              if (importedTasks) {
+                state.tasks = importedTasks;
+                if (parsed && parsed.groupBy) {
+                  state.groupBy = parsed.groupBy;
+                  document.getElementById('group-by').value = state.groupBy;
+                }
+                if (parsed && parsed.collapsedGroups) state.collapsedGroups = parsed.collapsedGroups;
+                saveState();
+                render();
+                showToast(`成功导入 ${importedTasks.length} 条记录`);
+              } else showToast('JSON 格式不正确');
+            } catch (err) { showToast('解析 JSON 失败'); }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+          dataMenu.classList.add('hidden');
+        });
+        document.getElementById('reset-data-btn').addEventListener('click', () => {
+          state.tasks = cloneDefaults();
+          state.collapsedGroups = {};
+          saveState();
+          render();
+          dataMenu.classList.add('hidden');
+          showToast('已重置为最新 32 条完整计划（方案C三武器模组）');
+        });
+
+        const main = document.getElementById('main-content');
+        main.addEventListener('click', e => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = Number(btn.dataset.id);
+
+          if (action === 'toggle-group') {
+            const k = `${state.groupBy}:${btn.dataset.group}`;
+            state.collapsedGroups[k] = !state.collapsedGroups[k];
+            saveState();
+            render();
+          } else if (action === 'open-drawer') {
+            openDrawer(id);
+          } else if (action === 'quick-add') {
+            const preset = {};
+            const gKey = btn.dataset.group;
+            if (state.groupBy === 'priority') preset.priority = gKey;
+            else if (state.groupBy === 'status') preset.status = gKey;
+            else if (state.groupBy === 'phase') preset.phase = gKey;
+            else if (state.groupBy === 'role') preset.role = gKey;
+            if (preset.priority === 'P0') preset.mvp = true;
+            createNewTask(preset);
+          } else if (action === 'pop-priority') {
+            e.stopPropagation();
+            const task = state.tasks.find(t => t.id === id);
+            if (!task) return;
+            openPopover(btn, Object.keys(PRIORITY_META).map(p => ({
+              value: p,
+              badgeHtml: `<span class="pill-btn" style="background:${PRIORITY_META[p].bg};color:${PRIORITY_META[p].text};font-weight:600;">${p}</span>`
+            })), val => { task.priority = val; saveState(); render(); });
+          } else if (action === 'pop-status') {
+            e.stopPropagation();
+            const task = state.tasks.find(t => t.id === id);
+            if (!task) return;
+            openPopover(btn, Object.keys(STATUS_META).map(s => ({
+              value: s,
+              badgeHtml: `<span class="pill-btn" style="background:${STATUS_META[s].bg};color:${STATUS_META[s].text};border:1px solid ${STATUS_META[s].border};">${s}</span>`
+            })), val => {
+              task.status = val;
+              if (val === '已完成') task.progress = 100;
+              else if (val === '计划中') task.progress = 0;
+              else if (val === '进行中' && (task.progress === 0 || task.progress === 100)) task.progress = 50;
+              saveState();
+              render();
+            });
+          }
+        });
+
+        main.addEventListener('input', e => {
+          if (e.target.dataset.action !== 'slide-progress') return;
+          const id = Number(e.target.dataset.id);
+          const val = Number(e.target.value) || 0;
+          const bar = main.querySelector(`[data-bar-id="${id}"]`);
+          const pct = main.querySelector(`[data-pct-id="${id}"]`);
+          if (bar) bar.style.width = `${val}%`;
+          if (pct) pct.textContent = `${val}%`;
+        });
+        main.addEventListener('change', e => {
+          if (e.target.dataset.action !== 'slide-progress') return;
+          const task = state.tasks.find(t => t.id === Number(e.target.dataset.id));
+          if (!task) return;
+          syncStatusFromProgress(task, e.target.value);
+          saveState();
+          render();
+        });
+
+        document.getElementById('inline-popover').addEventListener('click', e => {
+          const item = e.target.closest('[data-pop-val]');
+          if (!item) return;
+          const pop = document.getElementById('inline-popover');
+          if (pop._handler) pop._handler(item.dataset.popVal);
+          closePopover();
+        });
+        document.addEventListener('click', e => {
+          if (!e.target.closest('#inline-popover') && !e.target.closest('[data-action^="pop-"]')) closePopover();
+          if (!e.target.closest('#data-menu') && !e.target.closest('#data-menu-btn')) dataMenu.classList.add('hidden');
+        });
+
+        document.getElementById('close-drawer').addEventListener('click', closeDrawer);
+        document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+        document.getElementById('save-drawer-btn').addEventListener('click', saveDrawerEdits);
+
+        document.getElementById('edit-progress').addEventListener('input', e => {
+          const v = Number(e.target.value) || 0;
+          document.getElementById('edit-progress-val').textContent = `${v}%`;
+          const statusSel = document.getElementById('edit-status');
+          if (statusSel.value !== '已延后') {
+            statusSel.value = v === 0 ? '计划中' : (v === 100 ? '已完成' : '进行中');
+          }
+        });
+
+        document.getElementById('subtask-list').addEventListener('change', e => {
+          if (!e.target.classList.contains('subtask-check')) return;
+          const task = state.tasks.find(t => t.id === state.editingId);
+          if (!task) return;
+          const idx = Number(e.target.dataset.subIdx);
+          if (task.subtasks && task.subtasks[idx]) {
+            task.subtasks[idx].done = e.target.checked;
+            renderSubtasks(task);
+          }
+        });
+
+        document.getElementById('subtask-list').addEventListener('click', e => {
+          const del = e.target.closest('[data-del-sub]');
+          if (!del) return;
+          const task = state.tasks.find(t => t.id === state.editingId);
+          if (!task || !task.subtasks) return;
+          task.subtasks.splice(Number(del.dataset.delSub), 1);
+          renderSubtasks(task);
+        });
+
+        const addSubtask = () => {
+          const input = document.getElementById('new-subtask-input');
+          const txt = input.value.trim();
+          if (!txt) return;
+          const task = state.tasks.find(t => t.id === state.editingId);
+          if (!task) return;
+          if (!task.subtasks) task.subtasks = [];
+          task.subtasks.push({ text: txt, done: false });
+          input.value = '';
+          renderSubtasks(task);
+        };
+        document.getElementById('add-subtask-btn').addEventListener('click', addSubtask);
+        document.getElementById('new-subtask-input').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); addSubtask(); }
+        });
+
+        document.getElementById('sync-progress-btn').addEventListener('click', () => {
+          const task = state.tasks.find(t => t.id === state.editingId);
+          if (!task || !task.subtasks || task.subtasks.length === 0) return;
+          const pct = Math.round((task.subtasks.filter(s => s.done).length / task.subtasks.length) * 100);
+          document.getElementById('edit-progress').value = pct;
+          document.getElementById('edit-progress-val').textContent = `${pct}%`;
+          const statusSel = document.getElementById('edit-status');
+          if (statusSel.value !== '已延后') {
+            statusSel.value = pct === 0 ? '计划中' : (pct === 100 ? '已完成' : '进行中');
+          }
+        });
+
+        document.getElementById('delete-task-btn').addEventListener('click', () => {
+          if (state.editingId == null) return;
+          state.tasks = state.tasks.filter(t => t.id !== state.editingId);
+          saveState();
+          closeDrawer();
+          render();
+          showToast('已删除该需求');
+        });
+
+        // 云同步弹窗交互
+        document.getElementById('sync-modal-btn').addEventListener('click', openSyncModal);
+        document.getElementById('sync-quick-pull-btn').addEventListener('click', () => pullFromGist({ silent: false }));
+        document.getElementById('close-sync-modal').addEventListener('click', closeSyncModal);
+        document.getElementById('sync-backdrop').addEventListener('click', closeSyncModal);
+
+        document.getElementById('toggle-token-btn').addEventListener('click', e => {
+          const inp = document.getElementById('sync-token-input');
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          e.target.textContent = show ? '隐藏' : '显示';
+        });
+
+        document.getElementById('copy-gist-btn').addEventListener('click', () => {
+          const val = document.getElementById('sync-gist-input').value.trim();
+          if (!val) { showToast('Gist ID 为空，请先点击上传自动生成'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(() => showToast('已复制 Gist ID')).catch(() => showToast('请手动选中复制'));
+          } else {
+            const inp = document.getElementById('sync-gist-input');
+            inp.select();
+            document.execCommand('copy');
+            showToast('已复制 Gist ID');
+          }
+        });
+
+        document.getElementById('sync-save-btn').addEventListener('click', () => {
+          syncInputsToConfig();
+          syncRuntime.error = '';
+          syncRuntime.status = (syncCfg.token && syncCfg.gistId) ? 'synced' : (syncCfg.token ? 'ready' : 'unconfigured');
+          updateSyncIndicator();
+          closeSyncModal();
+          showToast('云同步配置已保存在本机浏览器');
+        });
+
+        document.getElementById('sync-push-btn').addEventListener('click', () => {
+          syncInputsToConfig();
+          pushToGist(false);
+        });
+
+        document.getElementById('sync-pull-btn').addEventListener('click', () => {
+          syncInputsToConfig();
+          pullFromGist({ silent: false });
+        });
+
+        document.getElementById('sync-clear-btn').addEventListener('click', () => {
+          syncCfg = { token: '', gistId: '', filename: GIST_FILENAME, autoSync: true, autoPull: true, lastSyncAt: 0 };
+          saveSyncCfg();
+          syncRuntime.status = 'unconfigured';
+          syncRuntime.error = '';
+          syncRuntime.dirty = false;
+          document.getElementById('sync-token-input').value = '';
+          document.getElementById('sync-gist-input').value = '';
+          updateSyncIndicator();
+          renderSyncModalState();
+          showToast('已清除本机 Token 与配置');
+        });
+      }
+
+      loadSyncCfg();
+      loadState();
+      document.getElementById('group-by').value = state.groupBy;
+      bindEvents();
+      updateSyncIndicator();
+      render();
+      if (syncCfg.autoPull && syncCfg.token && syncCfg.gistId) {
+        pullFromGist({ silent: true, onlyIfNewer: true });
+      }
+    })();
+  </script>
+</body>
+</html>
